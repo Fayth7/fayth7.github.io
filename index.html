@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio: automation builder</title>
-<meta name="claude:search" content="A one-page developer portfolio and services page of a solo builder of automation systems, with four fixed-price service packages. It presents a live crypto trading platform with customer bots and automatic results posting, a trading-bot dashboard, and an ERP for a motorcycle rider lease business. Dark green hero with a system diagram, project sections and a skills list, like a personal CV site or case-study page.">
+<meta name="claude:search" content="A one-page developer portfolio and services page of a solo builder of automation systems, with six fixed-price service packages priced in Uganda shillings and dollars. It presents a live crypto trading platform with customer bots and automatic results posting, a trading-bot dashboard, and an ERP for a motorcycle rider lease business. Dark green hero with a system diagram, project sections and a skills list, like a personal CV site or case-study page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -55,12 +55,14 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
 .svc h3{font-size:21px;margin-bottom:6px}
 .svc p{margin:0 0 12px;color:var(--mut);font-size:15px}
 .svc ul{margin:0 0 14px;padding-left:20px;font-size:15px}
-.price{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
-.price b{font:700 26px "Inter Tight",sans-serif;color:var(--g)}:root[data-theme=dark] .price b{color:var(--lime)}
+.price{margin-top:auto;display:flex;flex-wrap:wrap;column-gap:12px;row-gap:2px;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
+.price b{white-space:nowrap;font:700 26px "Inter Tight",sans-serif;color:var(--g)}:root[data-theme=dark] .price b{color:var(--lime)}
 .price span{color:var(--mut);font-size:14px}
 .cta{display:inline-block;margin-top:26px;background:var(--cor);color:#2a0d07;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:8px}
 .cta2{display:inline-block;margin-top:22px;background:#fff;color:var(--g);font-weight:600;text-decoration:none;padding:12px 22px;border-radius:8px}
 @media(max-width:860px){.svc{grid-template-columns:minmax(0,1fr)}}
+.more{display:inline-block;margin:26px 0 0 18px;color:var(--g);font-weight:600}:root[data-theme=dark] .more{color:var(--lime)}
+@media(max-width:600px){.more{margin-left:0;display:block}}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.cols,ul.sk{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:minmax(0,1fr)}.flow li{padding:14px 16px}.flow li:first-child{border-radius:8px 8px 0 0}.flow li:last-child{border-radius:0 0 8px 8px}.flow li:not(:last-child)::after{display:none}}
 </style>
 </head>
@@ -150,23 +152,30 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
 
 <section id="services"><div class="w">
  <h2>Services</h2>
- <p class="lead">Fixed-price packages built on systems I already run every day. Tell me what you need and I'll reply with how I'd build it.</p>
+ <p class="lead">Fixed-price packages built on systems I already run every day. Prices in Uganda shillings and US dollars. Tell me what you need and I'll reply with how I'd build it.</p>
  <div class="svc">
-  <div><h3>Automatic posts to X and Telegram</h3><p>Posts built from your website, shop or data, on a schedule or when something happens.</p>
-   <ul><li>Rotating wording and hashtags</li><li>Images and event-triggered posts</li><li>Runs on its own, easy to pause</li></ul>
-   <div class="price"><b>from $60</b><span>3–7 days</span></div></div>
-  <div><h3>Your script or bot running 24/7</h3><p>Your Python script, bot or small web app moved off your laptop onto a cloud server.</p>
-   <ul><li>Restarts by itself after crashes</li><li>Domain with HTTPS and readable logs</li><li>Alerts if it ever stops</li></ul>
-   <div class="price"><b>from $40</b><span>2–5 days</span></div></div>
-  <div><h3>Custom crypto trading bot</h3><p>Your strategy coded for Binance or Bybit, tested on past prices, then run for you.</p>
-   <ul><li>Paper trading first</li><li>Stop-loss and risk limits</li><li>Trade-only keys, withdrawals off</li></ul>
-   <div class="price"><b>from $150</b><span>5–14 days</span></div></div>
+  <div><h3>Business website</h3><p>A fast, mobile-friendly website for your business, ready for Google search.</p>
+   <ul><li>Your own domain (.co.ug or .com)</li><li>WhatsApp and call buttons</li><li>Google Maps location and contact form</li></ul>
+   <div class="price"><b>from UGX 870,000</b><span>$200 · 5–10 days</span></div></div>
+  <div><h3>Custom chatbot</h3><p>A chatbot on WhatsApp or your website that answers customers day and night.</p>
+   <ul><li>Trained on your prices, products and FAQs</li><li>Takes orders and bookings</li><li>Hands over to a person when needed</li></ul>
+   <div class="price"><b>from UGX 1,087,500</b><span>$250 · 7–14 days</span></div></div>
   <div><h3>Mobile money payment automation</h3><p>Payments matched to customers by phone number, with no one typing them in.</p>
    <ul><li>SMS receipts and late reminders</li><li>A screen for unmatched payments</li><li>Balances updated in your system or ERPNext</li></ul>
-   <div class="price"><b>from $100</b><span>5–14 days</span></div></div>
+   <div class="price"><b>from UGX 1,305,000</b><span>$300 · 10–14 days</span></div></div>
+  <div><h3>Automatic social media posts</h3><p>Posts built from your website, shop or data, on a schedule or when something happens.</p>
+   <ul><li>X, Telegram and more</li><li>Rotating wording and hashtags</li><li>Runs on its own, easy to pause</li></ul>
+   <div class="price"><b>from UGX 261,000</b><span>$60 · 3–7 days</span></div></div>
+  <div><h3>Your script or bot running 24/7</h3><p>Your Python script, bot or small web app moved off your laptop onto a cloud server.</p>
+   <ul><li>Restarts by itself after crashes</li><li>Domain with HTTPS and readable logs</li><li>Alerts if it ever stops</li></ul>
+   <div class="price"><b>from UGX 174,000</b><span>$40 · 2–5 days</span></div></div>
+  <div><h3>Custom crypto trading bot</h3><p>Your strategy coded for Binance or Bybit, tested on past prices, then run for you.</p>
+   <ul><li>Paper trading first</li><li>Stop-loss and risk limits</li><li>Trade-only keys, withdrawals off</li></ul>
+   <div class="price"><b>from UGX 652,500</b><span>$150 · 5–14 days</span></div></div>
  </div>
- <p class="side">I build what you ask for and test it with you before it goes live. For trading bots I code your strategy; I don't promise profits.</p>
+ <p class="side">I build what you ask for and test it with you before it goes live. For trading bots I code your strategy; I don't promise profits. Prices use UGX 4,350 to the dollar.</p>
  <a class="cta" href="mailto:flexflakes@gmail.com?subject=Automation%20project">Email me about your project: flexflakes@gmail.com</a>
+ <a class="more" href="more.html">See more services →</a>
 </div></section>
 
 <section><div class="w">
