@@ -66,31 +66,65 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
 .wa{display:inline-block;margin:26px 0 0 12px;background:#25d366;color:#06301a;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:8px}
 @media(max-width:600px){.wa{margin-left:0}}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.cols,ul.sk{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:minmax(0,1fr)}.flow li{padding:14px 16px}.flow li:first-child{border-radius:8px 8px 0 0}.flow li:last-child{border-radius:0 0 8px 8px}.flow li:not(:last-child)::after{display:none}}
+
+/* services redesign (14 Dec) */
+.svcsec{background:var(--g);color:#fff;border-bottom:0;position:relative;overflow:hidden}
+.svcsec:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 92% 8%,rgba(230,245,200,.16),transparent 38%),radial-gradient(circle at 4% 96%,rgba(255,111,89,.16),transparent 34%);pointer-events:none}
+.svcsec .w{position:relative}
+.svcsec h2{color:#fff}.svcsec .lead{color:#cfe5dd}.svcsec .side{color:#a9cbc0;margin-top:20px}
+.kick{display:inline-block;color:var(--lime);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.svc>div{background:#fff;color:#10201c;border-radius:14px;padding:22px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform .15s}
+.svc>div:hover{transform:translateY(-3px)}
+.svc h3{font-size:20px;margin:12px 0 6px}
+.svc p{margin:0 0 12px;color:#4a5c57;font-size:15px}
+.svc ul{margin:0 0 16px;padding-left:20px;font-size:15px}
+.ic{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--lime);color:var(--g)}.ic svg{width:26px;height:26px}
+.price{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:12px;row-gap:2px;border-top:1px solid #e1ebe6;padding-top:12px}
+.price b{white-space:nowrap;font:700 22px "Inter Tight",sans-serif;color:var(--g)}
+.price span{color:#5b6d68;font-size:14px}
+.svc>div.feat{grid-column:1/-1;background:var(--lime);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 34px;padding:28px}
+.feat .tagx{display:inline-block;background:var(--cor);color:#2a0d07;font-weight:600;font-size:12px;padding:4px 10px;border-radius:20px;margin-left:10px;vertical-align:middle}
+.feat h3{font-size:26px}.feat .ic{background:var(--g);color:var(--lime)}
+.feat ul{columns:1;margin-top:6px}.feat .price{grid-column:1/-1;border-color:#c9dcb0}.feat .price b{font-size:28px}
+.feat .proof{font-size:14px;color:#2c4a42;background:rgba(255,255,255,.6);border-radius:8px;padding:10px 12px;margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:30px}
+.btns a{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;padding:14px 24px;border-radius:10px}
+.btns .cta{background:var(--cor);color:#2a0d07;margin:0}
+.btns .wa{background:#25d366;color:#06301a;margin:0}
+.btns .more{color:var(--lime);margin:0 0 0 6px;padding:14px 6px;text-decoration:underline}
+.reach{margin-top:14px;font-size:13px;color:#8fb5a9}
+@media(max-width:960px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.svc{grid-template-columns:minmax(0,1fr)}.svc>div.feat{grid-template-columns:minmax(0,1fr);padding:22px}.btns a{width:100%;justify-content:center}.btns .more{margin:0}}
 </style>
 </head>
 <body>
-<section><div class="w">
- <p><a class="more" style="margin:0" href="index.html#services">← Back to main services</a></p>
+<section class="svcsec" style="min-height:100vh"><div class="w">
+ <a class="kick" style="text-decoration:none" href="index.html#services">← Main services</a>
  <h2>Get your business online</h2>
  <p class="lead">Simple, fixed-price setups that help customers find you, contact you and pay you.</p>
  <div class="svc">
-  <div><h3>Google Maps listing</h3><p>Your business on Google Maps and Google search: verified, with photos, opening hours and a call button.</p>
+  <div class="feat"><div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span><h3>Starter bundle <span class="tagx">Best value</span></h3><p>Google Maps listing, WhatsApp Business and Facebook + Instagram pages, set up together.</p></div>
+   <ul><li>Customers find you on Google Maps</li><li>They message you on WhatsApp Business</li><li>Your pages look professional and match</li></ul>
+   <div class="price"><b>UGX 400,000</b><span>about $92 · 5–7 days</span></div></div>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg></span><h3>Google Maps listing</h3><p>Your business on Google Maps and Google search: verified, with photos, opening hours and a call button.</p>
    <div class="price"><b>UGX 150,000</b><span>about $34 · 2–5 days</span></div></div>
-  <div><h3>WhatsApp Business setup</h3><p>Business profile, product catalogue, greeting and away messages, and quick replies.</p>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><h3>WhatsApp Business setup</h3><p>Business profile, product catalogue, greeting and away messages, and quick replies.</p>
    <div class="price"><b>UGX 150,000</b><span>about $34 · 1–2 days</span></div></div>
-  <div><h3>Facebook, Instagram and TikTok pages</h3><p>Business pages set up with your logo, details and contact buttons, linked together.</p>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><h3>Facebook, Instagram and TikTok pages</h3><p>Business pages set up with your logo, details and contact buttons, linked together.</p>
    <div class="price"><b>UGX 200,000</b><span>about $46 · 2–3 days</span></div></div>
-  <div><h3>Business email</h3><p>Professional email on your own domain, like info@yourbusiness.co.ug, on your phone and computer. Domain cost extra.</p>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><h3>Business email</h3><p>Professional email on your own domain, like info@yourbusiness.co.ug, on your phone and computer. Domain cost extra.</p>
    <div class="price"><b>UGX 200,000</b><span>about $46 · 1–3 days</span></div></div>
-  <div><h3>Mobile money payment link</h3><p>A pay button on your website or WhatsApp so customers can pay you by mobile money.</p>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4M9.5 9.5l2 2 3.5-4"/></svg></span><h3>Mobile money payment link</h3><p>A pay button on your website or WhatsApp so customers can pay you by mobile money.</p>
    <div class="price"><b>UGX 300,000</b><span>about $69 · 3–5 days</span></div></div>
-  <div><h3>Online order or booking form</h3><p>A simple form on your website that sends each order or booking straight to your WhatsApp.</p>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><h3>Online order or booking form</h3><p>A simple form on your website that sends each order or booking straight to your WhatsApp.</p>
    <div class="price"><b>UGX 250,000</b><span>about $57 · 2–4 days</span></div></div>
  </div>
- <div class="svc" style="grid-template-columns:minmax(0,1fr)"><div><h3>Starter bundle</h3><p>Google Maps listing, WhatsApp Business and Facebook + Instagram pages, set up together.</p>
-   <div class="price"><b>UGX 400,000</b><span>about $92 · 5–7 days</span></div></div></div>
- <a class="wa" href="https://wa.me/256789442144?text=Hello%2C%20I%27d%20like%20to%20get%20my%20business%20online" target="_blank" rel="noopener">Chat on WhatsApp: +256 789 442144</a>
- <a class="cta" href="mailto:flexflakes@gmail.com?subject=Business%20online%20setup">Email me: flexflakes@gmail.com</a>
+ <div class="btns">
+  <a class="cta" href="mailto:flexflakes@gmail.com?subject=Business%20online%20setup">Email me</a>
+  <a class="wa" href="https://wa.me/256789442144?text=Hello%2C%20I%27d%20like%20to%20get%20my%20business%20online" target="_blank" rel="noopener">Chat on WhatsApp</a>
+ </div>
+ <p class="reach">flexflakes@gmail.com · +256 789 442144</p>
 </div></section>
 </body>
 </html>

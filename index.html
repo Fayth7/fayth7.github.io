@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio: automation builder</title>
-<meta name="claude:search" content="A one-page developer portfolio and services page of a solo builder of automation systems, with six fixed-price service packages priced in Uganda shillings and dollars. It presents a live crypto trading platform with customer bots and automatic results posting, a trading-bot dashboard, and an ERP for a motorcycle rider lease business. Dark green hero with a system diagram, project sections and a skills list, like a personal CV site or case-study page.">
+<meta name="claude:search" content="A one-page developer portfolio and services page of a freelance builder of automation systems, with a featured business automation package and six fixed-price service packages priced in Uganda shillings and dollars. It presents a live crypto trading platform with customer bots and automatic results posting, a trading-bot dashboard, and an ERP for a motorcycle rider lease business. Dark green hero with a system diagram, project sections and a skills list, like a personal CV site or case-study page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -66,6 +66,36 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
 .wa{display:inline-block;margin:26px 0 0 12px;background:#25d366;color:#06301a;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:8px}
 @media(max-width:600px){.wa{margin-left:0}}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.cols,ul.sk{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:minmax(0,1fr)}.flow li{padding:14px 16px}.flow li:first-child{border-radius:8px 8px 0 0}.flow li:last-child{border-radius:0 0 8px 8px}.flow li:not(:last-child)::after{display:none}}
+
+/* services redesign (14 Dec) */
+.svcsec{background:var(--g);color:#fff;border-bottom:0;position:relative;overflow:hidden}
+.svcsec:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 92% 8%,rgba(230,245,200,.16),transparent 38%),radial-gradient(circle at 4% 96%,rgba(255,111,89,.16),transparent 34%);pointer-events:none}
+.svcsec .w{position:relative}
+.svcsec h2{color:#fff}.svcsec .lead{color:#cfe5dd}.svcsec .side{color:#a9cbc0;margin-top:20px}
+.kick{display:inline-block;color:var(--lime);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.svc>div{background:#fff;color:#10201c;border-radius:14px;padding:22px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform .15s}
+.svc>div:hover{transform:translateY(-3px)}
+.svc h3{font-size:20px;margin:12px 0 6px}
+.svc p{margin:0 0 12px;color:#4a5c57;font-size:15px}
+.svc ul{margin:0 0 16px;padding-left:20px;font-size:15px}
+.ic{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--lime);color:var(--g)}.ic svg{width:26px;height:26px}
+.price{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:12px;row-gap:2px;border-top:1px solid #e1ebe6;padding-top:12px}
+.price b{white-space:nowrap;font:700 22px "Inter Tight",sans-serif;color:var(--g)}
+.price span{color:#5b6d68;font-size:14px}
+.svc>div.feat{grid-column:1/-1;background:var(--lime);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 34px;padding:28px}
+.feat .tagx{display:inline-block;background:var(--cor);color:#2a0d07;font-weight:600;font-size:12px;padding:4px 10px;border-radius:20px;margin-left:10px;vertical-align:middle}
+.feat h3{font-size:26px}.feat .ic{background:var(--g);color:var(--lime)}
+.feat ul{columns:1;margin-top:6px}.feat .price{grid-column:1/-1;border-color:#c9dcb0}.feat .price b{font-size:28px}
+.feat .proof{font-size:14px;color:#2c4a42;background:rgba(255,255,255,.6);border-radius:8px;padding:10px 12px;margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:30px}
+.btns a{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;padding:14px 24px;border-radius:10px}
+.btns .cta{background:var(--cor);color:#2a0d07;margin:0}
+.btns .wa{background:#25d366;color:#06301a;margin:0}
+.btns .more{color:var(--lime);margin:0 0 0 6px;padding:14px 6px;text-decoration:underline}
+.reach{margin-top:14px;font-size:13px;color:#8fb5a9}
+@media(max-width:960px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.svc{grid-template-columns:minmax(0,1fr)}.svc>div.feat{grid-template-columns:minmax(0,1fr);padding:22px}.btns a{width:100%;justify-content:center}.btns .more{margin:0}}
 </style>
 </head>
 <body>
@@ -74,7 +104,7 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
   <div class="hero">
    <div>
     <h1>I build automation that runs real money and real businesses.</h1>
-    <p>Solo developer. I design, build and run the whole thing: the trading bots, the servers they live on, the customer website around them, and an ERP for a working business.</p>
+    <p>Freelance developer. I design, build and run the whole thing: the trading bots, the servers they live on, the customer website around them, and an ERP for a working business.</p>
     <a class="cta2" href="#services">See services and prices</a>
     <div class="contact"><b>Contact:</b> <a href="mailto:flexflakes@gmail.com">flexflakes@gmail.com</a> · <a href="https://wa.me/256789442144?text=Hello%2C%20I%27m%20interested%20in%20your%20automation%20services">WhatsApp +256 789 442144</a></div>
    </div>
@@ -152,33 +182,42 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
  <span class="tag">Frappe</span><span class="tag">ERPNext</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">MariaDB</span><span class="tag">Mobile-money API</span><span class="tag">SMS gateway</span><span class="tag">Scheduled jobs</span><span class="tag">PWA</span>
 </div></section>
 
-<section id="services"><div class="w">
- <h2>Services</h2>
+<section id="services" class="svcsec"><div class="w">
+ <span class="kick">Services · Uganda and worldwide</span>
+ <h2>What I can do for your business</h2>
  <p class="lead">Fixed-price packages built on systems I already run every day. Prices in Uganda shillings and US dollars. Tell me what you need and I'll reply with how I'd build it.</p>
  <div class="svc">
-  <div><h3>Business website</h3><p>A fast, mobile-friendly website for your business, ready for Google search.</p>
+  <div class="feat"><div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 12h7M4 17h10"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg></span><h3>Business automation <span class="tagx">Full system</span></h3>
+   <p>Your daily operations running on their own: who paid, how much, for what, and what happens next.</p>
+   <p class="proof">Built for Red Orchid, a motorcycle lease business: payments matched to riders automatically, nightly charges, SMS reminders and repossessions. In daily use.</p></div>
+   <ul><li>Payment cycles: every payment matched to the right payer</li><li>Custom apps for your staff, agents and customers</li><li>Stock taking and inventory</li><li>Product catalogue and online shop with checkout</li><li>Reports, statements and reminders by SMS</li></ul>
+   <div class="price"><b>from UGX 2,175,000</b><span>$500 · priced per project</span></div></div>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span><h3>Business website</h3><p>A fast, mobile-friendly website for your business, ready for Google search.</p>
    <ul><li>Your own domain (.co.ug or .com)</li><li>WhatsApp and call buttons</li><li>Google Maps location and contact form</li></ul>
    <div class="price"><b>from UGX 870,000</b><span>$200 · 5–10 days</span></div></div>
-  <div><h3>Custom chatbot</h3><p>A chatbot on WhatsApp or your website that answers customers day and night.</p>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><h3>Custom chatbot</h3><p>A chatbot on WhatsApp or your website that answers customers day and night.</p>
    <ul><li>Trained on your prices, products and FAQs</li><li>Takes orders and bookings</li><li>Hands over to a person when needed</li></ul>
    <div class="price"><b>from UGX 1,087,500</b><span>$250 · 7–14 days</span></div></div>
-  <div><h3>Mobile money payment automation</h3><p>Payments matched to customers by phone number, with no one typing them in.</p>
-   <ul><li>SMS receipts and late reminders</li><li>A screen for unmatched payments</li><li>Balances updated in your system or ERPNext</li></ul>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4M9.5 9.5l2 2 3.5-4"/></svg></span><h3>Mobile money payments</h3><p>Payments matched to customers by phone number, with no one typing them in.</p>
+   <ul><li>SMS receipts and late reminders</li><li>A screen for unmatched payments</li><li>Balances updated in your system</li></ul>
    <div class="price"><b>from UGX 1,305,000</b><span>$300 · 10–14 days</span></div></div>
-  <div><h3>Automatic social media posts</h3><p>Posts built from your website, shop or data, on a schedule or when something happens.</p>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h3l6 4V6L6 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><h3>Automatic social media posts</h3><p>Posts built from your website, shop or data, on a schedule or when something happens.</p>
    <ul><li>X, Telegram and more</li><li>Rotating wording and hashtags</li><li>Runs on its own, easy to pause</li></ul>
    <div class="price"><b>from UGX 261,000</b><span>$60 · 3–7 days</span></div></div>
-  <div><h3>Your script or bot running 24/7</h3><p>Your Python script, bot or small web app moved off your laptop onto a cloud server.</p>
-   <ul><li>Restarts by itself after crashes</li><li>Domain with HTTPS and readable logs</li><li>Alerts if it ever stops</li></ul>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><h3>Your script running 24/7</h3><p>Your Python script, bot or small web app moved off your laptop onto a cloud server.</p>
+   <ul><li>Restarts by itself after crashes</li><li>Domain with HTTPS and logs</li><li>Alerts if it ever stops</li></ul>
    <div class="price"><b>from UGX 174,000</b><span>$40 · 2–5 days</span></div></div>
-  <div><h3>Custom crypto trading bot</h3><p>Your strategy coded for Binance or Bybit, tested on past prices, then run for you.</p>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/></svg></span><h3>Custom crypto trading bot</h3><p>Your strategy coded for Binance or Bybit, tested on past prices, then run for you.</p>
    <ul><li>Paper trading first</li><li>Stop-loss and risk limits</li><li>Trade-only keys, withdrawals off</li></ul>
    <div class="price"><b>from UGX 652,500</b><span>$150 · 5–14 days</span></div></div>
  </div>
  <p class="side">I build what you ask for and test it with you before it goes live. For trading bots I code your strategy; I don't promise profits. Prices use UGX 4,350 to the dollar.</p>
- <a class="cta" href="mailto:flexflakes@gmail.com?subject=Automation%20project">Email me about your project: flexflakes@gmail.com</a>
- <a class="wa" href="https://wa.me/256789442144?text=Hello%2C%20I%27m%20interested%20in%20your%20automation%20services" target="_blank" rel="noopener">Chat on WhatsApp: +256 789 442144</a>
- <a class="more" href="more.html">See more services →</a>
+ <div class="btns">
+  <a class="cta" href="mailto:flexflakes@gmail.com?subject=Automation%20project">Email me</a>
+  <a class="wa" href="https://wa.me/256789442144?text=Hello%2C%20I%27m%20interested%20in%20your%20automation%20services" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  <a class="more" href="more.html">See more services →</a>
+ </div>
+ <p class="reach">flexflakes@gmail.com · +256 789 442144</p>
 </div></section>
 
 <section><div class="w">
@@ -193,6 +232,6 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
  </ul>
 </div></section>
 
-<footer><div class="w">Built and run by one person. Live examples: hytyde.io and app.redorchid.co.ug. Contact: flexflakes@gmail.com</div></footer>
+<footer><div class="w">Freelance automation developer. Live examples: hytyde.io and app.redorchid.co.ug. Contact: flexflakes@gmail.com</div></footer>
 </body>
 </html>
