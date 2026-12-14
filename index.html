@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio: automation builder</title>
+<meta name="claude:search" content="A one-page developer portfolio of a solo builder of automation systems. It presents a live crypto trading platform with customer bots and automatic results posting, a trading-bot dashboard, and an ERP for a motorcycle rider lease business. Dark green hero with a system diagram, project sections and a skills list, like a personal CV site or case-study page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#10201c,#e8f0ec);--mut:light-dark(#4a5c57,#9fb3ad);--g:#00463c;--lime:#e6f5c8;--cor:#ff6f59;--line:light-dark(#d9e3df,#22332e);--card:light-dark(#f4f8f6,#13211d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.08;margin:0}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--g);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:56px 0 48px}
+.hero h1{font-size:clamp(34px,5vw,52px);color:#fff}
+.hero p{color:var(--lime);font-size:17px;max-width:34em;margin:18px 0 0}
+.contact{margin-top:22px;font-size:14px;color:#cfe6dd}
+.contact b{color:#fff}
+svg{display:block;width:100%;height:auto}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #2c6b60;padding:18px 0 26px;gap:16px}
+.figs div{font-size:13px;color:#cfe6dd}.figs b{display:block;font:700 26px/1.1 "Inter Tight",sans-serif;color:#fff}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(26px,3.4vw,36px)}
+.lead{color:var(--mut);max-width:44em;margin:10px 0 0}
+.tag{display:inline-block;font-size:13px;color:var(--g);background:var(--lime);border-radius:4px;padding:2px 8px;margin:14px 8px 0 0}
+:root[data-theme=dark] .tag{color:#0d1714}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
+.cols div{background:var(--card);border-radius:8px;padding:18px}
+.cols h3{font-size:18px;margin-bottom:6px}
+.cols p{margin:0;color:var(--mut);font-size:15px}
+.link{font-weight:600;color:var(--g)}
+:root[data-theme=dark] .link{color:var(--lime)}
+ul.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px;padding:0;margin:22px 0 0;list-style:none}
+ul.sk li{border-top:2px solid var(--g);padding-top:8px}ul.sk b{display:block}
+ul.sk span{color:var(--mut);font-size:15px}
+footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
+.ro{background:var(--card)}
+.ro .cols div{background:var(--bg)}
+.flow{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.flow li{position:relative;padding:16px 26px 16px 16px;background:var(--g);color:#fff;font-size:14px;line-height:1.4}
+.flow li:nth-child(even){background:#0f5a4e}
+.flow li:first-child{border-radius:8px 0 0 8px}.flow li:last-child{border-radius:0 8px 8px 0;background:var(--cor);color:#2a0d07}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;margin-top:-10px;width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:10px solid var(--lime);z-index:1}
+.flow b{display:block;font:700 16px/1.2 "Inter Tight",sans-serif;margin-bottom:4px}
+.flow span{color:var(--lime)}.flow li:last-child span{color:#2a0d07}
+.side{margin-top:10px;font-size:14px;color:var(--mut)}.side b{color:var(--cor)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.cols,ul.sk{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:minmax(0,1fr)}.flow li{padding:14px 16px}.flow li:first-child{border-radius:8px 8px 0 0}.flow li:last-child{border-radius:0 0 8px 8px}.flow li:not(:last-child)::after{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="w">
+  <div class="hero">
+   <div>
+    <h1>I build automation that runs real money and real businesses.</h1>
+    <p>Solo developer. I design, build and run the whole thing: the trading bots, the servers they live on, the customer website around them, and an ERP for a working business.</p>
+    <div class="contact"><b>Contact:</b> <a href="mailto:flexflakes@gmail.com">flexflakes@gmail.com</a></div>
+   </div>
+   <svg viewBox="0 0 560 330" role="img" aria-label="Diagram: exchanges feed live bots on servers, which feed the customer website, the owner dashboard and automatic posts">
+    <g font-family="Inter,sans-serif" font-size="13" fill="#fff">
+     <g fill="none" stroke="#e6f5c8" stroke-width="2"><path d="M120 70h70M120 165h70M120 260h70"/><path d="M330 165h70M370 165v-95h30M370 165v95h30"/></g>
+     <g fill="#0f5a4e" stroke="#e6f5c8" stroke-width="1.5">
+      <rect x="10" y="45" width="110" height="50" rx="6"/><rect x="10" y="140" width="110" height="50" rx="6"/><rect x="10" y="235" width="110" height="50" rx="6"/>
+      <rect x="190" y="45" width="140" height="240" rx="8" fill="#e6f5c8" stroke="none"/>
+      <rect x="400" y="45" width="150" height="50" rx="6"/><rect x="400" y="140" width="150" height="50" rx="6"/><rect x="400" y="235" width="150" height="50" rx="6"/>
+     </g>
+     <text x="65" y="75" text-anchor="middle">Binance</text><text x="65" y="170" text-anchor="middle">Bybit</text><text x="65" y="265" text-anchor="middle">OKX</text>
+     <g fill="#00463c" text-anchor="middle"><text x="260" y="105" font-weight="600" font-size="15">Live bots</text><text x="260" y="130">futures, spot DCA,</text><text x="260" y="148">event bots</text><text x="260" y="190">Linux servers</text><text x="260" y="208">systemd, nginx,</text><text x="260" y="226">Docker</text></g>
+     <text x="475" y="75" text-anchor="middle">Customer website</text><text x="475" y="170" text-anchor="middle">Owner dashboard</text><text x="475" y="265" text-anchor="middle">Auto posts</text>
+     <text x="475" y="310" text-anchor="middle" fill="#e6f5c8" font-size="12">X · Telegram · Binance Square</text>
+    </g>
+   </svg>
+  </div>
+  <div class="figs">
+   <div><b>3</b>exchanges connected</div>
+   <div><b>2</b>servers run around the clock</div>
+   <div><b>Live</b>paying customers' bots</div>
+   <div><b>1</b>ERP in daily business use</div>
+  </div>
+ </div>
+</header>
+
+<section><div class="w">
+ <h2>Hytyde: a trading-bot platform people pay for</h2>
+ <p class="lead">A public website that shows every bot's results from day one, losses included, and lets customers run their own copy of a bot on their own exchange account. <a class="link" href="https://hytyde.io">hytyde.io</a></p>
+ <div class="cols">
+  <div><h3>Customer bots</h3><p>Each customer gets their own bot, started and watched as its own service. Keys are trade-only, stored encrypted, and customers change their own settings within safe limits.</p></div>
+  <div><h3>Honest results</h3><p>Every bot's daily results are public, with calendars, charts, drawdown and monthly returns. Customers' profit and open positions are read straight from the exchange every minute.</p></div>
+  <div><h3>Running the business</h3><p>Sign-up, checkout and payments, a referral programme, a free trial week, a blog with moderated comments, a monthly results email and an owner page with sales and support.</p></div>
+ </div>
+ <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">JavaScript</span><span class="tag">Exchange APIs</span><span class="tag">nginx</span>
+</div></section>
+
+<section><div class="w">
+ <h2>The bots and the system around them</h2>
+ <p class="lead">One shared engine per exchange runs every trading pair, with tests, a replay tool that re-runs the real code over past prices, and safety rules that act on what the exchange reports.</p>
+ <div class="cols">
+  <div><h3>Replay testing</h3><p>Any rule change is replayed over months of real prices before it goes live, so decisions rest on numbers, not on a feeling about the last bad day.</p></div>
+  <div><h3>Risk controls</h3><p>Margin caps, automatic size cuts and a market-wide alarm protect capital first. A paper copy takes over a page automatically when a live bot is switched off.</p></div>
+  <div><h3>Monitoring</h3><p>A usage watcher keeps every bot inside the exchanges' request limits, and an owner dashboard shows each live bot's trades, open positions and settings.</p></div>
+ </div>
+ <span class="tag">asyncio</span><span class="tag">pytest</span><span class="tag">React</span><span class="tag">Docker</span><span class="tag">systemd</span>
+</div></section>
+
+<section><div class="w">
+ <h2>Automatic posting</h2>
+ <p class="lead">Results go out without anyone typing them: scheduled posts to X and Telegram, a monthly report, and posts to Binance Square when a bot closes a trade, each with its own rules on what may be said and how often.</p>
+ <span class="tag">Scheduling</span><span class="tag">APIs</span><span class="tag">Content rules</span>
+</div></section>
+
+<section class="ro"><div class="w">
+ <h2>Red Orchid: the ERP that runs a motorcycle lease business</h2>
+ <p class="lead">Riders lease a motorcycle and pay it off daily by mobile money. The system takes each payment, matches it to the right rider and lease, updates the balance, and sends a receipt with no one typing it in. Built on Frappe / ERPNext as a custom app and in daily use at <a class="link" href="https://app.redorchid.co.ug">app.redorchid.co.ug</a>.</p>
+ <ol class="flow" aria-label="How a rider's payment moves through the system">
+  <li><b>Rider pays</b><span>Mobile money from any phone</span></li>
+  <li><b>Payment arrives</b><span>Mobile-money gateway calls the ERP</span></li>
+  <li><b>Matched</b><span>Rider found by phone number, active lease picked</span></li>
+  <li><b>Balance updated</b><span>Duplicates blocked, lease and portfolio recalculated</span></li>
+  <li><b>Receipt sent</b><span>SMS and email to the rider</span></li>
+ </ol>
+ <p class="side"><b>When a match fails</b>, the payment goes to a matching screen where staff link it to a rider in one step, and nothing is lost.</p>
+ <div class="cols">
+  <div><h3>Leases that keep themselves current</h3><p>Each lease names itself, works out its totals and adds the daily charge every night. Contracts can be frozen and unfrozen, and every lease feeds a rider portfolio that stays in sync.</p></div>
+  <div><h3>Reminders and repossessions</h3><p>Hourly SMS reminders go out by how many days a rider is overdue. Long arrears start a repossession, with notices, physical-repossession confirmation and recovery payments tracked through to the end.</p></div>
+  <div><h3>Statements on demand</h3><p>Monthly, custom-range and all-time statements for any lease, including frozen ones, with the balance at any date, exported to PDF.</p></div>
+  <div><h3>A portal for everyone</h3><p>An installable rider portal for balances, payments and statements; a field-agent portal with daily alerts; an admin dashboard; a financial dashboard for the owners.</p></div>
+  <div><h3>Payments from every route</h3><p>Live mobile-money callbacks, imports of gateway statements and manual cash entries all land on the same lease, under one rule set and duplicate check.</p></div>
+  <div><h3>An audit trail</h3><p>Every SMS, reminder and payment match is logged, so the business can see what each rider was told and when, and every number can be traced back.</p></div>
+ </div>
+ <span class="tag">Frappe</span><span class="tag">ERPNext</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">MariaDB</span><span class="tag">Mobile-money API</span><span class="tag">SMS gateway</span><span class="tag">Scheduled jobs</span><span class="tag">PWA</span>
+</div></section>
+
+<section><div class="w">
+ <h2>What I can build for you</h2>
+ <ul class="sk">
+  <li><b>Trading automation</b><span>Bots on exchange APIs, back-tests and replays, risk rules, monitoring.</span></li>
+  <li><b>Web platforms</b><span>Python back ends, customer accounts, dashboards, payments, emails.</span></li>
+  <li><b>Business systems</b><span>ERPNext setups and custom apps: stock, sales, leases, payments, SMS.</span></li>
+  <li><b>Automatic content</b><span>Scheduled posts and reports to X, Telegram and other platforms.</span></li>
+  <li><b>Servers and uptime</b><span>Linux, systemd, nginx, Docker: things that keep running on their own.</span></li>
+  <li><b>Integrations</b><span>Connecting exchanges, mobile money, messaging and email APIs.</span></li>
+ </ul>
+</div></section>
+
+<footer><div class="w">Built and run by one person. Live examples: hytyde.io and app.redorchid.co.ug. Contact: flexflakes@gmail.com</div></footer>
+</body>
+</html>
