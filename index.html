@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio: automation builder</title>
-<meta name="claude:search" content="A one-page developer portfolio and services page of a freelance builder of automation systems, with a featured business automation package and six service packages with starting prices. It presents a live crypto trading platform with customer bots and automatic results posting, a trading-bot dashboard, and an ERP for a motorcycle rider lease business. Dark green hero with a system diagram, project sections and a skills list, like a personal CV site or case-study page.">
+<meta name="claude:search" content="A one-page portfolio and services page of a freelance automation developer: business automation, dashboards, websites, chatbots, mobile money payments and trading bots, with starting prices and a simple call-booking form.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -68,6 +68,17 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.cols,ul.sk{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:minmax(0,1fr)}.flow li{padding:14px 16px}.flow li:first-child{border-radius:8px 8px 0 0}.flow li:last-child{border-radius:0 0 8px 8px}.flow li:not(:last-child)::after{display:none}}
 
 /* services redesign (14 Dec) */
+.cta2.ghost{background:transparent;color:#fff;border:2px solid var(--lime);margin-left:8px}
+.booksec{background:var(--card)}
+.bookf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin-top:22px;max-width:760px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+.bookf label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.bookf select,.bookf input{font:16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.bbtn{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}
+.bbtn button{font:600 16px Inter,sans-serif;border:0;border-radius:10px;padding:14px 22px;cursor:pointer}
+.bbtn .wa{background:#25d366;color:#06301a;margin:0}.bbtn .cta{background:var(--cor);color:#2a0d07;margin:0}
+.bmsg{grid-column:1/-1;margin:0;color:var(--mut);font-size:14px;min-height:1em}
+@media(max-width:640px){.bookf{grid-template-columns:minmax(0,1fr)}.bbtn button{width:100%}.cta2.ghost{margin:10px 0 0}}
+
 .whyh{color:#fff;font-size:22px;margin:40px 0 0}
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
 .why div{border:1px solid rgba(230,245,200,.35);background:rgba(255,255,255,.06);border-radius:12px;padding:16px 18px}
@@ -110,30 +121,21 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
   <div class="hero">
    <div>
     <h1>I build automation that runs real money and real businesses.</h1>
-    <p>Freelance developer. I design, build and run the whole thing: the trading bots, the servers they live on, the customer website around them, and an ERP for a working business.</p>
-    <a class="cta2" href="#services">See services and prices</a>
+    <p>Freelance developer. I design, build and run the whole thing: business automation, payment systems, dashboards, websites, chatbots and trading bots, and the servers they run on.</p>
+    <a class="cta2" href="#services">See services and prices</a> <a class="cta2 ghost" href="#book">Book a call</a>
     <div class="contact"><b>Contact:</b> <a href="mailto:flexflakes@gmail.com">flexflakes@gmail.com</a> · <a href="https://wa.me/256789442144?text=Hello%2C%20I%27m%20interested%20in%20your%20automation%20services">WhatsApp +256 789 442144</a></div>
    </div>
-   <svg viewBox="0 0 560 330" role="img" aria-label="Diagram: exchanges feed live bots on servers, which feed the customer website, the owner dashboard and automatic posts">
+   <svg viewBox="0 0 560 330" role="img" aria-label="Diagram: mobile money, website and shop, WhatsApp and social, and exchange data flow into automation running 24/7, which produces dashboards, SMS receipts, customer apps, and reports and alerts">
     <g font-family="Inter,sans-serif" font-size="13" fill="#fff">
-     <g fill="none" stroke="#e6f5c8" stroke-width="2"><path d="M120 70h70M120 165h70M120 260h70"/><path d="M330 165h70M370 165v-95h30M370 165v95h30"/></g>
-     <g fill="#0f5a4e" stroke="#e6f5c8" stroke-width="1.5">
-      <rect x="10" y="45" width="110" height="50" rx="6"/><rect x="10" y="140" width="110" height="50" rx="6"/><rect x="10" y="235" width="110" height="50" rx="6"/>
-      <rect x="190" y="45" width="140" height="240" rx="8" fill="#e6f5c8" stroke="none"/>
-      <rect x="400" y="45" width="150" height="50" rx="6"/><rect x="400" y="140" width="150" height="50" rx="6"/><rect x="400" y="235" width="150" height="50" rx="6"/>
-     </g>
-     <text x="65" y="75" text-anchor="middle">Binance</text><text x="65" y="170" text-anchor="middle">Bybit</text><text x="65" y="265" text-anchor="middle">OKX</text>
-     <g fill="#00463c" text-anchor="middle"><text x="260" y="105" font-weight="600" font-size="15">Live bots</text><text x="260" y="130">futures, spot DCA,</text><text x="260" y="148">event bots</text><text x="260" y="190">Linux servers</text><text x="260" y="208">systemd, nginx,</text><text x="260" y="226">Docker</text></g>
-     <text x="475" y="75" text-anchor="middle">Customer website</text><text x="475" y="170" text-anchor="middle">Owner dashboard</text><text x="475" y="265" text-anchor="middle">Auto posts</text>
-     <text x="475" y="310" text-anchor="middle" fill="#e6f5c8" font-size="12">X · Telegram · Binance Square</text>
+     <g fill="none" stroke="#e6f5c8" stroke-width="2"><path d="M150 70h45"/><path d="M150 135h45"/><path d="M150 200h45"/><path d="M150 265h45"/><path d="M365 70h45"/><path d="M365 135h45"/><path d="M365 200h45"/><path d="M365 265h45"/></g><g fill="#0f5a4e" stroke="#e6f5c8" stroke-width="1.5"><rect x="5" y="48" width="145" height="44" rx="6"/><rect x="5" y="113" width="145" height="44" rx="6"/><rect x="5" y="178" width="145" height="44" rx="6"/><rect x="5" y="243" width="145" height="44" rx="6"/><rect x="410" y="48" width="145" height="44" rx="6"/><rect x="410" y="113" width="145" height="44" rx="6"/><rect x="410" y="178" width="145" height="44" rx="6"/><rect x="410" y="243" width="145" height="44" rx="6"/><rect x="195" y="40" width="170" height="255" rx="10" fill="#e6f5c8" stroke="none"/></g><text x="77" y="75" text-anchor="middle">Mobile money</text><text x="77" y="140" text-anchor="middle">Website and shop</text><text x="77" y="205" text-anchor="middle">WhatsApp and social</text><text x="77" y="270" text-anchor="middle">Exchanges and data</text><text x="482" y="75" text-anchor="middle">Dashboards</text><text x="482" y="140" text-anchor="middle">SMS and receipts</text><text x="482" y="205" text-anchor="middle">Customer apps</text><text x="482" y="270" text-anchor="middle">Reports and alerts</text><g fill="#00463c" text-anchor="middle"><text x="280" y="100" font-weight="700" font-size="17">Automation</text><text x="280" y="135">payments matched</text><text x="280" y="155">stock and sales</text><text x="280" y="175">orders and bookings</text><text x="280" y="195">trading bots</text><text x="280" y="240" font-size="12">runs 24/7 on</text><text x="280" y="258" font-size="12">cloud servers</text></g><text x="280" y="318" text-anchor="middle" fill="#e6f5c8" font-size="12">Your business data in, work done automatically out</text>
     </g>
    </svg>
   </div>
   <div class="figs">
-   <div><b>3</b>exchanges connected</div>
-   <div><b>2</b>servers run around the clock</div>
-   <div><b>Live</b>paying customers' bots</div>
+   <div><b>24/7</b>systems running on my servers</div>
    <div><b>1</b>ERP in daily business use</div>
+   <div><b>Live</b>platform with paying customers</div>
+   <div><b>Auto</b>mobile money payments matched</div>
   </div>
  </div>
 </header>
@@ -210,9 +212,9 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
   <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h3l6 4V6L6 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><h3>Automatic social media posts</h3><p>Posts built from your website, shop or data, on a schedule or when something happens.</p>
    <ul><li>X, Telegram and more</li><li>Rotating wording and hashtags</li><li>Runs on its own, easy to pause</li></ul>
    <div class="price"><b>from UGX 261,000</b><span>$60 · 3–7 days</span></div></div>
-  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><h3>Your script running 24/7</h3><p>Your Python script, bot or small web app moved off your laptop onto a cloud server.</p>
-   <ul><li>Restarts by itself after crashes</li><li>Domain with HTTPS and logs</li><li>Alerts if it ever stops</li></ul>
-   <div class="price"><b>from UGX 174,000</b><span>$40 · 2–5 days</span></div></div>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/><path d="M12.5 17l2.5-3 2 1.5 2-3"/></svg></span><h3>Dashboards: your business in a snapshot</h3><p>Custom dashboards that bring all your business information into one place.</p>
+   <ul><li>Sales, payments, stock and staff in one view</li><li>Download statements and sheets in one click</li><li>Live figures on your phone and computer</li></ul>
+   <div class="price"><b>from UGX 2,175,000</b><span>$500 · priced per project</span></div></div>
   <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/></svg></span><h3>Custom crypto trading bot</h3><p>Your strategy coded for Binance or Bybit, tested on past prices, then run for you.</p>
    <ul><li>Paper trading first</li><li>Stop-loss and risk limits</li><li>Trade-only keys, withdrawals off</li></ul>
    <div class="price"><b>from UGX 652,500</b><span>$150 · 5–14 days</span></div></div>
@@ -227,10 +229,42 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
  <div class="btns">
   <a class="cta" href="mailto:flexflakes@gmail.com?subject=Automation%20project">Email me</a>
   <a class="wa" href="https://wa.me/256789442144?text=Hello%2C%20I%27m%20interested%20in%20your%20automation%20services" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  <a class="cta2" style="margin:0" href="#book">Book a call</a>
   <a class="more" href="more.html">See more services →</a>
  </div>
  <p class="reach">flexflakes@gmail.com · +256 789 442144</p>
 </div></section>
+<section id="book" class="booksec"><div class="w">
+ <h2>Book a call</h2>
+ <p class="lead">Pick a day and time for a free 30-minute chat about your project. Your request comes to me on WhatsApp or email, and I'll confirm it. Times are Kampala time (EAT).</p>
+ <form class="bookf" id="bookf" onsubmit="return false">
+  <label>Day<select id="bday" required></select></label>
+  <label>Time<select id="btime" required></select></label>
+  <label>Your name<input id="bname" required autocomplete="name"></label>
+  <label>Business or project<input id="babout" placeholder="e.g. payments for my shop"></label>
+  <div class="bbtn"><button type="button" data-via="wa" class="wa">Send on WhatsApp</button><button type="button" data-via="mail" class="cta">Send by email</button></div>
+  <p class="bmsg" id="bmsg" role="status"></p>
+ </form>
+</div></section>
+<script>
+{
+ const d=document.getElementById('bday'), t=document.getElementById('btime'), now=new Date();
+ const fmt=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'});
+ for(let i=1,n=0;n<12;i++){const x=new Date(now);x.setDate(now.getDate()+i);if(x.getDay()===0)continue;n++;
+  const o=document.createElement('option');o.value=fmt.format(x);o.textContent=fmt.format(x);d.append(o);}
+ for(let h=9;h<17;h++)for(const m of['00','30']){const o=document.createElement('option');o.textContent=`${String(h).padStart(2,'0')}:${m}`;t.append(o);}
+ document.querySelector('#bookf .bbtn').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const name=document.getElementById('bname').value.trim(), about=document.getElementById('babout').value.trim(), msg=document.getElementById('bmsg');
+  if(!name){msg.textContent='Please add your name.';document.getElementById('bname').focus();return;}
+  const text=`Hello, I'd like to book a call on ${d.value} at ${t.value} (Kampala time). Name: ${name}.`+(about?` About: ${about}.`:'');
+  msg.textContent='Opening '+(b.dataset.via==='wa'?'WhatsApp':'your email app')+'… just press send.';
+  location.href=b.dataset.via==='wa'?'https://wa.me/256789442144?text='+encodeURIComponent(text)
+   :'mailto:flexflakes@gmail.com?subject='+encodeURIComponent('Call booking: '+d.value+' '+t.value)+'&body='+encodeURIComponent(text);
+ });
+}
+</script>
+
 
 <section><div class="w">
  <h2>Other things I can build</h2>
