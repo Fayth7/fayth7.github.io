@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio: automation builder</title>
-<meta name="claude:search" content="A one-page developer portfolio and services page of a freelance builder of automation systems, with a featured business automation package and six fixed-price service packages priced in Uganda shillings and dollars. It presents a live crypto trading platform with customer bots and automatic results posting, a trading-bot dashboard, and an ERP for a motorcycle rider lease business. Dark green hero with a system diagram, project sections and a skills list, like a personal CV site or case-study page.">
+<meta name="claude:search" content="A one-page developer portfolio and services page of a freelance builder of automation systems, with a featured business automation package and six service packages with starting prices. It presents a live crypto trading platform with customer bots and automatic results posting, a trading-bot dashboard, and an ERP for a motorcycle rider lease business. Dark green hero with a system diagram, project sections and a skills list, like a personal CV site or case-study page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -68,6 +68,12 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.cols,ul.sk{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:minmax(0,1fr)}.flow li{padding:14px 16px}.flow li:first-child{border-radius:8px 8px 0 0}.flow li:last-child{border-radius:0 0 8px 8px}.flow li:not(:last-child)::after{display:none}}
 
 /* services redesign (14 Dec) */
+.whyh{color:#fff;font-size:22px;margin:40px 0 0}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
+.why div{border:1px solid rgba(230,245,200,.35);background:rgba(255,255,255,.06);border-radius:12px;padding:16px 18px}
+.why b{display:block;color:var(--lime);font-size:16px;margin-bottom:4px}.why span{color:#d7ebe3;font-size:14.5px}
+@media(max-width:860px){.why{grid-template-columns:minmax(0,1fr)}}
+
 .svcsec{background:var(--g);color:#fff;border-bottom:0;position:relative;overflow:hidden}
 .svcsec:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 92% 8%,rgba(230,245,200,.16),transparent 38%),radial-gradient(circle at 4% 96%,rgba(255,111,89,.16),transparent 34%);pointer-events:none}
 .svcsec .w{position:relative}
@@ -185,7 +191,7 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
 <section id="services" class="svcsec"><div class="w">
  <span class="kick">Services · Uganda and worldwide</span>
  <h2>What I can do for your business</h2>
- <p class="lead">Fixed-price packages built on systems I already run every day. Prices in Uganda shillings and US dollars. Tell me what you need and I'll reply with how I'd build it.</p>
+ <p class="lead">Business automation made easier. From putting your business in front of the world online to running payments, stock and sales on autopilot: I build it, set it up and keep it running. Tell me what you need and I'll reply with how I'd build it.</p>
  <div class="svc">
   <div class="feat"><div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 12h7M4 17h10"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg></span><h3>Business automation <span class="tagx">Full system</span></h3>
    <p>Your daily operations running on their own: who paid, how much, for what, and what happens next.</p>
@@ -211,7 +217,13 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
    <ul><li>Paper trading first</li><li>Stop-loss and risk limits</li><li>Trade-only keys, withdrawals off</li></ul>
    <div class="price"><b>from UGX 652,500</b><span>$150 · 5–14 days</span></div></div>
  </div>
- <p class="side">I build what you ask for and test it with you before it goes live. For trading bots I code your strategy; I don't promise profits. Prices use UGX 4,350 to the dollar.</p>
+  <h3 class="whyh">Why work with me</h3>
+ <div class="why">
+  <div><b>One engineer, start to finish</b><span>The person you talk to is the person who builds it, sets it up and supports it.</span></div>
+  <div><b>Built on systems already running</b><span>Payments, customer apps and trading systems I run every day for real businesses and real money.</span></div>
+  <div><b>Keeps working after launch</b><span>Automatic restarts, alerts and a simple guide, plus help when you need changes.</span></div>
+ </div>
+<p class="side">Every project is quoted after a short chat; prices shown are starting points. I build what you ask for and test it with you before it goes live. For trading bots I code your strategy; I don't promise profits.</p>
  <div class="btns">
   <a class="cta" href="mailto:flexflakes@gmail.com?subject=Automation%20project">Email me</a>
   <a class="wa" href="https://wa.me/256789442144?text=Hello%2C%20I%27m%20interested%20in%20your%20automation%20services" target="_blank" rel="noopener">Chat on WhatsApp</a>
