@@ -1,0 +1,449 @@
+"""Builds index.html and more.html for fayth7.github.io (portfolio + services).
+Run: ~/Tradingbots/bin/python3 build.py  -> writes ../index.html and ../more.html (folder _src is not published by GitHub Pages)"""
+import html, os
+H = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(H, "..")
+R = 4350
+WA = "https://wa.me/256789442144?text="
+MAIL = "flexflakes@gmail.com"
+e = html.escape
+
+ICON = {
+ "auto": '<path d="M4 7h10M4 12h7M4 17h10"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="18" cy="17" r="2"/>',
+ "web": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+ "chat": '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
+ "money": '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4M9.5 9.5l2 2 3.5-4"/>',
+ "post": '<path d="M3 10v4h3l6 4V6L6 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
+ "dash": '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/><path d="M12.5 17l2.5-3 2 1.5 2-3"/>',
+ "chart": '<path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/>',
+ "server": '<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+ "pin": '<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',
+ "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ "form": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+ "pages": '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+ "bundle": '<path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/>',
+ "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ "talk": '<path d="M4 5h16v11H9l-5 4z"/>',
+ "code": '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+ "eye": '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ "rocket": '<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1.5-5 6-9 13-9 0 7-4 11.5-9 13z"/><circle cx="14.5" cy="9.5" r="1.5"/>',
+ "wa": '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.6c.3 2.8 3.1 5.6 6 6l1-1.3-1.8-1-.9.8c-1-.4-2.4-1.8-2.8-2.8l.8-.9-1-1.8z"/>',
+ "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+}
+def ic(k, cls="ic"):
+    return (f'<span class="{cls}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[k]}</svg></span>')
+
+CSS = r"""
+:root{color-scheme:light dark;
+ --d:#00463c;--d2:#03382f;--p:#0f5a4e;--p2:#11695b;--p3:#0a4a40;--l:#e6f5c8;--c:#ff6f59;--ci:#2a0d07;--k1:#f4fbe6;--k2:#c9e89a;--onm:#cfe5dd;
+ --bg:light-dark(#ffffff,#0b1512);--soft:light-dark(#f3f7f4,#111d19);--card:light-dark(#ffffff,#15231f);--ink:light-dark(#10201c,#e8f0ec);--mut:light-dark(#4a5c57,#9fb3ad);--line:light-dark(#dfe7e3,#22332e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-pal=graphite]{--d:#26292e;--d2:#1d2024;--p:#34383f;--p2:#3b4048;--p3:#2a2e34;--l:#e9dfcc;--c:#d9805f;--ci:#2a160d;--k1:#f1ece2;--k2:#e0d4bb;--onm:#d6d2ca;
+ --bg:light-dark(#ffffff,#141518);--soft:light-dark(#f5f3ef,#1b1d20);--card:light-dark(#ffffff,#212327);--ink:light-dark(#1c1d20,#ece8e1);--mut:light-dark(#5a5650,#aaa59c);--line:light-dark(#e6e1d8,#2e3238)}
+:root[data-pal=navy]{--d:#14233b;--d2:#0e1a2e;--p:#1f3354;--p2:#263e66;--p3:#18294a;--l:#cfe3ff;--c:#f5b14c;--ci:#2b1a02;--k1:#eef5ff;--k2:#a9c9f5;--onm:#c9d6ea;
+ --bg:light-dark(#ffffff,#0b111d);--soft:light-dark(#f3f6fb,#111a2a);--card:light-dark(#ffffff,#162236);--ink:light-dark(#121a2a,#e8eef8);--mut:light-dark(#4f5b70,#a3b1c8);--line:light-dark(#dde4ef,#24304a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.08;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(30px,4.2vw,48px)}h3{font-size:20px}
+a{color:inherit}img{max-width:100%;display:block}
+.w{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(56px,8vw,112px) 0}
+.dark{background:var(--d);color:#fff}.dark .lead{color:var(--onm)}
+.deep{background:var(--d2);color:#fff}.deep .lead{color:var(--onm)}
+.soft{background:var(--soft)}
+.lead{color:var(--mut);font-size:18px;max-width:40em;margin:14px 0 0}
+.over{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--c);margin-bottom:12px}
+.dark .over,.deep .over{color:var(--l)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;white-space:nowrap;transition:transform .15s,background .15s}
+button.btn{font:600 16px Inter,sans-serif}.btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.b1{background:var(--c);color:var(--ci)}.b2{background:#fff;color:var(--d)}.b3{border-color:var(--l);color:#fff;background:transparent}.bwa{background:#25d366;color:#06301a}
+.btn .ic2{display:inline-flex}.btn svg{width:19px;height:19px}
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--d) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav.top .w{display:flex;align-items:center;gap:22px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 19px "Inter Tight",sans-serif;margin-right:auto}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--l);display:grid;place-items:center}
+.brand i b{width:10px;height:10px;border-radius:50%;background:var(--d);box-shadow:0 0 0 4px color-mix(in srgb,var(--d) 25%,transparent)}
+.brand small{font:500 13px Inter,sans-serif;color:var(--onm)}
+nav.top .lk{display:flex;gap:22px}nav.top .lk a{color:var(--onm);text-decoration:none;font-size:15px;font-weight:500}nav.top .lk a:hover{color:#fff}
+nav.top .btn{min-height:40px;padding:0 18px;font-size:15px}
+@media(max-width:860px){nav.top .lk{display:none}.brand small{display:none}}
+/* hero */
+.hero{background:var(--d);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 30%,color-mix(in srgb,var(--l) 14%,transparent),transparent 70%),radial-gradient(40% 50% at 0% 100%,color-mix(in srgb,var(--c) 12%,transparent),transparent 70%);pointer-events:none}
+.hero .w{position:relative}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:40px;align-items:center;padding:clamp(40px,6vw,84px) 0 clamp(32px,4vw,56px)}
+.hero h1{font-size:clamp(38px,5.4vw,64px);letter-spacing:-.025em}
+.hero p.sub{color:var(--onm);font-size:18.5px;max-width:33em;margin:22px 0 0}
+.avail{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);border-radius:999px;padding:7px 14px 7px 10px;font-size:14px;color:var(--onm);margin-bottom:22px}
+.avail i{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 #3ddc8488;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px #3ddc8400}100%{box-shadow:0 0 0 0 #3ddc8400}}
+.hb{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.12);padding:26px 0 34px}
+.figs div{padding:0 18px;border-left:1px solid rgba(255,255,255,.12)}.figs div:first-child{border-left:0;padding-left:0}
+.figs b{display:block;font:700 clamp(26px,3vw,36px)/1.1 "Inter Tight",sans-serif;color:var(--l)}
+.figs span{font-size:14px;color:var(--onm)}
+@media(max-width:900px){.hg{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.figs div:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:420px){.hb .btn{flex:1;padding:0 12px}}
+/* marquee */
+.mq{background:var(--d2);color:var(--onm);overflow:hidden;border-top:1px solid rgba(255,255,255,.06);padding:18px 0}
+.mq .tr{display:flex;width:max-content;gap:44px;animation:mq 45s linear infinite}
+.mq span{font:600 16px "Inter Tight",sans-serif;white-space:nowrap;display:flex;align-items:center;gap:44px}
+.mq span:after{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* work */
+.case{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:44px}
+.browser{border-radius:14px;background:var(--card);box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px var(--line);overflow:hidden;transform:perspective(1400px) rotateY(4deg);transition:transform .4s}
+.browser:hover{transform:none}
+.bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:var(--soft);border-bottom:1px solid var(--line)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.browser img{width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:top}
+.bar span{margin-left:12px;flex:1;max-width:280px;background:var(--bg);border-radius:6px;padding:3px 12px;font-size:13px;color:var(--mut)}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:24px}
+.feats>div{display:flex;gap:12px}
+.feats .ck{flex:none;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);display:grid;place-items:center;margin-top:2px}
+.feats .ck svg{width:15px;height:15px}
+.feats b{display:block;font-size:15.5px}.feats p{margin:2px 0 0;color:var(--mut);font-size:14.5px;line-height:1.5}
+.feats.f3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px}
+@media(max-width:960px){.feats.f3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.feats.f3{grid-template-columns:minmax(0,1fr)}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.deep .tags span{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:var(--onm)}
+.case h3{font-size:clamp(26px,3vw,34px)}
+.case .lead{font-size:17px}
+.lnk{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--c);text-decoration:none;margin-top:18px}.lnk svg{width:18px;height:18px}
+.deep .feats p{color:var(--onm)}.deep .feats .ck{background:color-mix(in srgb,var(--l) 16%,transparent);color:var(--l)}
+/* red orchid flow visual */
+.flowv{background:linear-gradient(160deg,var(--p),var(--p3));border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:26px;box-shadow:0 30px 60px -24px rgba(0,0,0,.5)}
+.st{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;position:relative;padding-bottom:20px}
+.st:not(:last-of-type):before{content:"";position:absolute;left:21px;top:46px;bottom:0;border-left:2px dashed color-mix(in srgb,var(--l) 45%,transparent)}
+.st .ic{width:44px;height:44px;border-radius:12px;background:var(--l);color:var(--d);display:grid;place-items:center}.st .ic svg{width:22px;height:22px}
+.st b{display:block;color:#fff;margin-top:2px}.st span{color:var(--onm);font-size:14.5px}
+.sms{margin:4px 0 0 58px;background:#fff;color:#1d2b27;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:14px;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
+.sms small{display:block;color:#6b7a76;font-size:12.5px;margin-top:4px}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+.sv{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.sv:hover{transform:translateY(-4px);box-shadow:0 22px 44px -22px rgba(0,0,0,.3)}
+.ic{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--d) 10%,var(--card));color:var(--d)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sv .ic{color:var(--l)}}:root[data-theme=dark] .sv .ic{color:var(--l)}
+.ic svg{width:25px;height:25px}
+.sv h3{margin:16px 0 6px}.sv p{margin:0 0 14px;color:var(--mut);font-size:15px}
+.sv ul{list-style:none;margin:0 0 18px;padding:0;font-size:15px}
+.sv li{padding-left:24px;position:relative;margin:6px 0}.sv li:before{content:"";position:absolute;left:2px;top:9px;width:10px;height:6px;border-left:2px solid var(--c);border-bottom:2px solid var(--c);transform:rotate(-45deg)}
+.pr{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px}
+.pr b{font:700 22px "Inter Tight",sans-serif;white-space:nowrap}.pr small{font-size:13px;color:var(--mut);font-weight:500;margin-right:4px}.pr span{color:var(--mut);font-size:14px}
+.sv.ft{grid-column:1/-1;background:var(--d);color:#fff;border:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 48px;padding:clamp(26px,4vw,40px);position:relative;overflow:hidden}
+.sv.ft:after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--l) 22%,transparent),transparent 70%)}
+.sv.ft .ic{background:var(--l);color:var(--d)}.sv.ft h3{font-size:clamp(24px,3vw,32px)}.sv.ft p{color:var(--onm)}
+.sv.ft ul{font-size:16px;align-self:center;position:relative;z-index:1}.sv.ft li:before{border-color:var(--l)}
+.sv.ft .pr{grid-column:1/-1;border-color:rgba(255,255,255,.15)}.sv.ft .pr span,.sv.ft .pr small{color:var(--onm)}.sv.ft .pr b{font-size:28px;color:var(--l)}
+.pill{display:inline-block;background:var(--c);color:var(--ci);font:600 12.5px Inter,sans-serif;padding:4px 11px;border-radius:999px;vertical-align:middle;margin-left:8px}
+.proof{font-size:14.5px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;margin-top:14px}
+.note{color:var(--mut);font-size:14.5px;margin-top:22px}
+.svcact{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.svcact .more{font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:12px 6px}
+@media(max-width:960px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.svc{grid-template-columns:minmax(0,1fr)}.sv.ft{grid-template-columns:minmax(0,1fr)}.case{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:minmax(0,1fr)}.browser{transform:none}}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:48px;position:relative}
+.steps:before{content:"";position:absolute;top:31px;left:6%;right:6%;border-top:2px dashed var(--line)}
+.steps div{position:relative}
+.steps .ic{width:64px;height:64px;border-radius:50%;background:var(--card);border:2px solid var(--line);color:var(--c);box-shadow:0 0 0 8px var(--soft)}
+.steps h3{margin:18px 0 6px;font-size:19px}.steps p{margin:0;color:var(--mut);font-size:15px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.why b{display:block;font:700 19px "Inter Tight",sans-serif;margin-bottom:6px}.why span{color:var(--mut);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.steps:before{display:none}.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+/* faq */
+.fq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font:600 18px "Inter Tight",sans-serif;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font:500 22px Inter,sans-serif;transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg);background:var(--c);color:var(--ci)}
+details p{margin:0 0 18px;color:var(--mut);max-width:40em}
+@media(max-width:860px){.fq{grid-template-columns:minmax(0,1fr);gap:20px}}
+/* booking */
+.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+.bk .direct{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.bk .reach{margin-top:16px;font-size:14px;color:var(--onm);opacity:.8}
+.form{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(22px,3vw,32px);box-shadow:0 40px 80px -30px rgba(0,0,0,.5);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form h3{grid-column:1/-1;font-size:22px}
+.form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.form select,.form input{font:16px Inter,sans-serif;padding:0 14px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.form .full{grid-column:1/-1}
+.form .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}.form .row .btn{flex:1}
+.form .msg{grid-column:1/-1;margin:0;color:var(--mut);font-size:14px;min-height:1.2em}
+.form .hrs{grid-column:1/-1;margin:-6px 0 0;color:var(--mut);font-size:14px}
+@media(max-width:860px){.bk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.form{grid-template-columns:minmax(0,1fr)}}
+/* footer */
+footer{background:var(--d2);color:var(--onm);padding:56px 0 28px;font-size:15px}
+footer .g{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{color:#fff;font:600 15px Inter,sans-serif;margin:0 0 12px}
+footer a{display:block;color:var(--onm);text-decoration:none;margin:6px 0}footer a:hover{color:#fff}
+footer .brand{margin-bottom:12px}
+footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:20px;font-size:13.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:760px){footer .g{grid-template-columns:repeat(2,minmax(0,1fr))}footer .g>div:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.mq .tr{flex-wrap:wrap;width:auto}}
+"""
+
+HEAD = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="claude:search" content="{search}">
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="https://fayth7.github.io/shots/portfolio-1600x1200.png">
+<meta name="theme-color" content="#00463c">
+<script>{{const t=new URLSearchParams(location.search).get('theme');if(t==='graphite'||t==='navy')document.documentElement.dataset.pal=t}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>{css}</style>
+</head>
+<body>
+"""
+
+def nav(base=""):
+    links = [("Work", "#work"), ("Services", "#services"), ("Process", "#process"), ("FAQ", "#faq")]
+    lk = "".join(f'<a href="{base}{h}">{t}</a>' for t, h in links)
+    return f'''<nav class="top"><div class="w">
+ <a class="brand" href="{base or '#'}"><i><b></b></i>Fayth7<small>· automation & software</small></a>
+ <div class="lk">{lk}</div>
+ <a class="btn b1" href="{base}#book">Book a call</a>
+</div></nav>
+'''
+
+def footer(base=""):
+    return f'''<footer><div class="w">
+ <div class="g">
+  <div><a class="brand" href="{base or '#'}"><i><b></b></i>Fayth7</a><p style="margin:0;max-width:26em">Freelance developer in Kampala building business automation, payment systems, ERP, dashboards and the servers they run on.</p></div>
+  <div><h4>Services</h4><a href="{base}#services">Business automation</a><a href="{base}#services">Websites and chatbots</a><a href="{base}#services">Dashboards</a><a href="more.html">Get your business online</a></div>
+  <div><h4>Work</h4><a href="{base}#work">Hytyde</a><a href="{base}#orchid">Red Orchid ERP</a><a href="{base}#process">How I work</a></div>
+  <div><h4>Contact</h4><a href="mailto:{MAIL}">Email</a><a href="{WA}Hello" target="_blank" rel="noopener">WhatsApp</a><a href="{base}#book">Book a call</a></div>
+ </div>
+ <div class="cp"><span>© 2026 Fayth7 · Kampala, Uganda</span><span>Live work: hytyde.io · app.redorchid.co.ug</span></div>
+</div></footer>
+'''
+
+def price(usd=None, ugx=None, tail=""):
+    if usd is not None:
+        return f'<div class="pr"><b><small>from</small>UGX {usd*R:,}</b><span>${usd} · {e(tail)}</span></div>'
+    return f'<div class="pr"><b>UGX {ugx:,}</b><span>about ${round(ugx/R)} · {e(tail)}</span></div>'
+
+def card(k, t, d, pts, pr):
+    li = "".join(f"<li>{e(x)}</li>" for x in pts)
+    return f'<div class="sv">{ic(k)}<h3>{e(t)}</h3><p>{e(d)}</p>{"<ul>"+li+"</ul>" if pts else ""}{pr}</div>'
+
+SERV = [
+ ("web", "Business website", "A fast, mobile-friendly website for your business, ready for Google search.", ["Your own domain (.co.ug or .com)", "WhatsApp and call buttons", "Google Maps location and contact form"], 200, "5–10 days"),
+ ("chat", "Custom chatbot", "A chatbot on WhatsApp or your website that answers customers day and night.", ["Trained on your prices, products and FAQs", "Takes orders and bookings", "Hands over to a person when needed"], 250, "7–14 days"),
+ ("dash", "Dashboards", "Your business in a snapshot: all your business information in one place.", ["Sales, payments, stock and staff in one view", "Download statements and sheets in one click", "Live figures on your phone and computer"], 500, "priced per project"),
+ ("money", "Mobile money payments", "Payments matched to customers by phone number, with no one typing them in.", ["SMS receipts and late reminders", "A screen for unmatched payments", "Balances updated in your system"], 300, "10–14 days"),
+ ("post", "Automatic social media posts", "Posts built from your website, shop or data, on a schedule or when something happens.", ["X, Telegram and more", "Rotating wording and hashtags", "Runs on its own, easy to pause"], 60, "3–7 days"),
+ ("chart", "Custom crypto trading bot", "Your strategy coded for Binance or Bybit, tested on past prices, then run for you.", ["Paper trading first", "Stop-loss and risk limits", "Trade-only keys, withdrawals off"], 150, "5–14 days"),
+]
+STACK = ["Python", "FastAPI", "React", "JavaScript", "ERPNext", "Frappe", "MariaDB", "PostgreSQL", "Docker", "nginx", "Linux", "systemd",
+         "Mobile money APIs", "SMS gateways", "Binance API", "Bybit API", "OKX API", "Telegram bots", "X API", "asyncio", "pytest", "Google Cloud"]
+STEPS = [("talk", "Understand your goal", "We agree exactly what it should do. You share the accounts or data it needs, and I show you how to create safe, limited keys."),
+         ("code", "Build and test safely", "I build it and test it in a safe mode first, with test posts, paper trading or sample payments, so nothing real is touched."),
+         ("eye", "Review together", "You check the results and ask for changes. Revisions are included in your package."),
+         ("rocket", "Launch and support", "I switch it on, set it to run 24/7 with automatic restarts, and give you a short guide. I stay on hand for changes.")]
+WHY = [("One engineer, start to finish", "The person you talk to is the person who builds it, sets it up and supports it."),
+       ("Built on systems already running", "Payments, customer apps and trading systems I run every day for real businesses and real money."),
+       ("Keeps working after launch", "Automatic restarts, alerts and a simple guide, plus help when you need changes.")]
+FAQ = [("How much will my project cost?", "The prices on this page are starting points. After a short call I send a clear quote for exactly what you need, before any work starts."),
+       ("How long does it take?", "Small setups take days; websites and chatbots one to two weeks; full business systems and dashboards are planned in stages, so you see working parts early."),
+       ("Do I need to be technical?", "No. I handle the technical side and explain things in plain words. You get a short guide for day-to-day use."),
+       ("Can you work with the system I already use?", "Usually, yes: spreadsheets, databases, ERPNext, mobile money gateways and SMS providers can all be connected. Tell me what you use on the call."),
+       ("What happens after launch?", "Your system runs on its own with automatic restarts and alerts. I stay available for fixes and changes, and bigger additions are quoted separately."),
+       ("Do you work with clients outside Uganda?", "Yes. Calls are online, and I work with clients anywhere. Prices are shown in shillings with the dollar amount beside them.")]
+
+def services_section():
+    ft = f'''<div class="sv ft"><div>{ic("auto")}<h3 style="margin-top:16px">Business automation <span class="pill">Full system</span></h3>
+  <p style="margin-top:8px">Your daily operations running on their own: who paid, how much, for what, and what happens next.</p>
+  <p class="proof">Built for Red Orchid, a motorcycle lease business: payments matched to riders automatically, nightly charges, SMS reminders and repossessions. In daily use.</p></div>
+  <ul><li>Payment cycles: every payment matched to the right payer</li><li>Custom apps for your staff, agents and customers</li><li>Stock taking and inventory</li><li>Product catalogue and online shop with checkout</li><li>Reports, statements and reminders by SMS</li></ul>
+  {price(500, tail="priced per project")}</div>'''
+    cards = "".join(card(k, t, d, p, price(u, tail=dd)) for k, t, d, p, u, dd in SERV)
+    return f'''<section class="band soft" id="services"><div class="w">
+ <div class="over">Services</div>
+ <h2>What I can do for your business</h2>
+ <p class="lead">Business automation made easier. From putting your business in front of the world online to running payments, stock and sales on autopilot: I build it, set it up and keep it running.</p>
+ <div class="svc">{ft}{cards}</div>
+ <p class="note">Every project is quoted after a short chat; prices shown are starting points. For trading bots I code your strategy; I don't promise profits.</p>
+ <div class="svcact"><a class="btn b1" href="#book">Book a free call</a><a class="btn bwa" href="{WA}Hello%2C%20I%27m%20interested%20in%20your%20services" target="_blank" rel="noopener">{ic("wa","ic2")}Chat on WhatsApp</a><a class="more" href="more.html">See more services →</a></div>
+</div></section>
+'''
+
+BOOK_JS = """<script>
+{
+ const d=document.getElementById('bday'),t=document.getElementById('btime'),now=new Date();
+ const fmt=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'});
+ for(let i=1,n=0;n<12;i++){const x=new Date(now);x.setDate(now.getDate()+i);if(x.getDay()===0)continue;n++;const o=document.createElement('option');o.textContent=fmt.format(x);d.append(o);}
+ for(const v of['10:30','11:00','11:30','12:00','12:30','13:00','13:30']){const o=document.createElement('option');o.textContent=v;t.append(o);}
+ document.getElementById('brow').addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  const name=document.getElementById('bname').value.trim(),about=document.getElementById('babout').value.trim(),msg=document.getElementById('bmsg');
+  if(!name){msg.textContent='Please add your name.';document.getElementById('bname').focus();return;}
+  const text=`Hello, I'd like to book a call on ${d.value} at ${t.value} (Kampala time). Name: ${name}.`+(about?` About: ${about}.`:'');
+  msg.textContent='Opening '+(b.dataset.via==='wa'?'WhatsApp':'your email app')+'… just press send.';
+  location.href=b.dataset.via==='wa'?'https://wa.me/256789442144?text='+encodeURIComponent(text):'mailto:flexflakes@gmail.com?subject='+encodeURIComponent('Call booking: '+d.value+' '+t.value)+'&body='+encodeURIComponent(text);
+ });
+}
+</script>"""
+
+def book_section():
+    return f'''<section class="band dark" id="book"><div class="w bk">
+ <div>
+  <div class="over">Let's talk</div>
+  <h2>Book a free 30-minute call</h2>
+  <p class="lead">Tell me what you want to automate or build. Pick a time and your request comes straight to me on WhatsApp or email; I'll confirm it.</p>
+  <div class="direct"><a class="btn b2" href="mailto:{MAIL}">{ic("mail","ic2")}Email me</a><a class="btn bwa" href="{WA}Hello%2C%20I%27m%20interested%20in%20your%20services" target="_blank" rel="noopener">{ic("wa","ic2")}Chat on WhatsApp</a></div>
+  <p class="reach">{MAIL} · +256 789 442144</p>
+ </div>
+ <form class="form" onsubmit="return false">
+  <h3>Choose a time</h3>
+  <p class="hrs">Calls are between 10:30 am and 2 pm, Kampala time (EAT).</p>
+  <label>Day<select id="bday"></select></label>
+  <label>Time<select id="btime"></select></label>
+  <label class="full">Your name<input id="bname" autocomplete="name"></label>
+  <label class="full">Business or project<input id="babout" placeholder="e.g. payments for my shop"></label>
+  <div class="row" id="brow"><button type="button" class="btn bwa" data-via="wa">Send on WhatsApp</button><button type="button" class="btn b1" data-via="mail">Send by email</button></div>
+  <p class="msg" id="bmsg" role="status"></p>
+ </form>
+</div></section>
+'''
+
+def index():
+    hero_svg = open(os.path.join(H, "hero.svg.html")).read()
+    figs = [("24/7", "systems running on my servers"), ("1", "ERP in daily business use"), ("Live", "platform with paying customers"), ("Auto", "mobile money payments matched")]
+    stack = "".join(f"<span>{e(x)}</span>" for x in STACK)
+    hy = [("Customer bots", "Each customer runs their own bot copy with trade-only, encrypted keys and settings within safe limits."),
+          ("Honest results", "Every bot's daily results are public, losses included, read straight from the exchange every minute."),
+          ("Replay testing", "Every rule change is replayed over months of real prices before it goes live."),
+          ("Risk controls", "Margin caps, automatic size cuts and a market-wide alarm protect capital first."),
+          ("The whole business", "Sign-up, checkout, referrals, a free trial week, a blog and an owner page with sales and support."),
+          ("Automatic posting", "Results go out to X, Telegram and Binance Square by themselves, each with its own rules.")]
+    ro = [("Leases that keep themselves current", "Daily charges added every night; contracts frozen and unfrozen; portfolios in sync."),
+          ("Reminders and repossessions", "Hourly SMS reminders by days overdue; long arrears tracked through repossession to recovery."),
+          ("Statements on demand", "Monthly, custom-range and all-time statements with the balance at any date, as PDF."),
+          ("A portal for everyone", "Installable rider portal, field-agent portal, admin dashboard and an owners' financial dashboard."),
+          ("Payments from every route", "Live mobile money callbacks, gateway statement imports and cash, under one rule set."),
+          ("A full audit trail", "Every SMS, reminder and payment match is logged and traceable.")]
+    F = lambda L: "".join(f'<div><span class="ck">{ic("check","x")[16:-7]}</span><div><b>{e(t)}</b><p>{e(d)}</p></div></div>' for t, d in L)
+    flow = [("money", "Rider pays", "Mobile money from any phone"), ("arrow", "Payment arrives", "The gateway calls the ERP instantly"),
+            ("check", "Matched", "Rider found by phone number, active lease picked"), ("dash", "Balance updated", "Duplicates blocked, lease and portfolio recalculated"),
+            ("chat", "Receipt sent", "SMS and email to the rider")]
+    flowh = "".join(f'<div class="st">{ic(k)}<div><b>{e(t)}</b><span>{e(d)}</span></div></div>' for k, t, d in flow)
+    steps = "".join(f'<div>{ic(k)}<h3>{e(t)}</h3><p>{e(d)}</p></div>' for k, t, d in STEPS)
+    why = "".join(f'<div><b>{e(t)}</b><span>{e(d)}</span></div>' for t, d in WHY)
+    faq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
+    body = f'''{nav()}<header class="hero"><div class="w">
+ <div class="hg">
+  <div>
+   <div class="avail"><i></i>Available for new projects · Kampala, Uganda</div>
+   <h1>I build automation that runs real money and real businesses.</h1>
+   <p class="sub">Freelance developer. I design, build and run the whole thing: business automation, payment systems, dashboards, websites, chatbots and trading bots, and the servers they run on.</p>
+   <div class="hb"><a class="btn b2" href="#services">See services</a><a class="btn b3" href="#book">Book a call</a></div>
+  </div>
+{hero_svg}
+ </div>
+ <div class="figs">{"".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in figs)}</div>
+</div></header>
+<div class="mq" aria-label="Tools I work with"><div class="tr">{stack}{stack}</div></div>
+
+<section class="band" id="work"><div class="w">
+ <div class="over">Selected work</div>
+ <h2>Systems I built and run every day</h2>
+ <div class="case">
+  <div class="browser"><div class="bar"><i></i><i></i><i></i><span>hytyde.io</span></div><img src="shots/hytyde-1600x1200.png" alt="Hytyde website showing trading bots and their public results" loading="lazy" width="1600" height="1200"></div>
+  <div>
+   <h3>Hytyde: a trading-bot platform people pay for</h3>
+   <p class="lead">A public website that shows every bot's results from day one, losses included, and lets customers run their own copy of a bot on their own exchange account.</p>
+   <a class="lnk" href="https://hytyde.io" target="_blank" rel="noopener">Visit hytyde.io {ic("arrow","x")[16:-7]}</a>
+  </div>
+ </div>
+ <div class="feats f3">{F(hy)}</div>
+ <div class="tags"><span>Python</span><span>FastAPI</span><span>asyncio</span><span>React</span><span>Exchange APIs</span><span>Docker</span><span>nginx</span><span>pytest</span></div>
+</div></section>
+
+<section class="band deep" id="orchid"><div class="w">
+ <div class="case" style="margin-top:0">
+  <div>
+   <div class="over">Case study · ERP</div>
+   <h3 style="font-size:clamp(28px,3.4vw,40px)">Red Orchid: the ERP that runs a motorcycle lease business</h3>
+   <p class="lead">Riders lease a motorcycle and pay it off daily by mobile money. Every payment is matched to the right rider and lease, the balance updated and a receipt sent, with no one typing it in. A custom Frappe / ERPNext app in daily use.</p>
+   <div class="feats">{F(ro)}</div>
+  </div>
+  <div class="flowv">{flowh}
+   <div class="sms">Payment received: UGX 15,000 for your lease. New balance: UGX 1,245,000. Thank you.<small>Example receipt message</small></div>
+  </div>
+ </div>
+ <div class="tags"><span>Frappe</span><span>ERPNext</span><span>Python</span><span>MariaDB</span><span>Mobile money API</span><span>SMS gateway</span><span>Scheduled jobs</span><span>PWA</span></div>
+</div></section>
+
+{services_section()}
+<section class="band" id="process"><div class="w">
+ <div class="over">How I work</div>
+ <h2>From first call to running on its own</h2>
+ <div class="steps">{steps}</div>
+ <div class="why">{why}</div>
+</div></section>
+
+<section class="band soft" id="faq"><div class="w fq">
+ <div><div class="over">FAQ</div><h2>Questions clients ask</h2><p class="lead">Anything else? Ask me on WhatsApp or in your free call.</p></div>
+ <div>{faq}</div>
+</div></section>
+
+{book_section()}{footer()}{BOOK_JS}
+</body>
+</html>
+'''
+    return HEAD.format(title="Business Automation, ERP and Payment Systems Developer | Kampala, Uganda",
+        search="A freelance developer's portfolio and services site: an animated diagram of custom systems running 24/7, case studies of a trading-bot platform and an ERP for a lease business, service packages with starting prices in Uganda shillings, a process timeline, questions and answers, and a form to book a call by WhatsApp or email. Dark green with white and coral accents, like a design studio's landing page.",
+        desc="Freelance developer in Kampala building business automation, payment integration, ERP systems, dashboards, websites, chatbots and trading bots that run 24/7. Book a free call.",
+        css=CSS) + body
+
+MORE = [("pin", "Google Maps listing", "Your business on Google Maps and Google search: verified, with photos, opening hours and a call button.", 150000, "2–5 days"),
+        ("chat", "WhatsApp Business setup", "Business profile, product catalogue, greeting and away messages, and quick replies.", 150000, "1–2 days"),
+        ("pages", "Facebook, Instagram and TikTok pages", "Business pages set up with your logo, details and contact buttons, linked together.", 200000, "2–3 days"),
+        ("mail", "Business email", "Professional email on your own domain, like info@yourbusiness.co.ug. Domain cost extra.", 200000, "1–3 days"),
+        ("money", "Mobile money payment link", "A pay button on your website or WhatsApp so customers can pay you by mobile money.", 300000, "3–5 days"),
+        ("form", "Online order or booking form", "A simple form on your website that sends each order or booking straight to your WhatsApp.", 250000, "2–4 days"),
+        ("server", "Cloud server, running 24/7", "A cloud server set up for your app, script or bot, so it runs day and night and restarts by itself.", 200000, "1–3 days")]
+
+def more():
+    cards = "".join(card(k, t, d, [], price(ugx=u, tail=dd)) for k, t, d, u, dd in MORE)
+    ft = f'''<div class="sv ft"><div>{ic("bundle")}<h3 style="margin-top:16px">Starter bundle <span class="pill">Best value</span></h3><p style="margin-top:8px">Google Maps listing, WhatsApp Business and Facebook + Instagram pages, set up together.</p></div>
+  <ul><li>Customers find you on Google Maps</li><li>They message you on WhatsApp Business</li><li>Your pages look professional and match</li></ul>{price(ugx=400000, tail="5–7 days")}</div>'''
+    body = f'''{nav("index.html")}<header class="hero"><div class="w" style="padding:clamp(40px,6vw,80px) max(5vw,16px)">
+ <div class="over" style="color:var(--l)"><a href="index.html#services" style="text-decoration:none">← Main services</a></div>
+ <h1 style="max-width:14em">Get your business online</h1>
+ <p class="sub">Simple setups that help customers find you, contact you and pay you.</p>
+</div></header>
+<section class="band soft" style="padding-top:48px"><div class="w">
+ <div class="svc" style="margin-top:0">{ft}{cards}</div>
+ <div class="svcact"><a class="btn b1" href="index.html#book">Book a free call</a><a class="btn bwa" href="{WA}Hello%2C%20I%27d%20like%20to%20get%20my%20business%20online" target="_blank" rel="noopener">{ic("wa","ic2")}Chat on WhatsApp</a></div>
+</div></section>
+{footer("index.html")}</body>
+</html>
+'''
+    return HEAD.format(title="Get your business online | Kampala, Uganda",
+        search="A price list of small setups that help a Ugandan business get online: Google Maps listing, WhatsApp Business, social pages, business email, a mobile money pay link, an order form and a cloud server, plus a starter bundle. Same dark green and coral design as the main portfolio site.",
+        desc="Google Maps listing, WhatsApp Business, social pages, business email and mobile money pay links for Ugandan businesses, with clear prices.",
+        css=CSS) + body
+
+open(os.path.join(OUT, "index.html"), "w").write(index())
+open(os.path.join(OUT, "more.html"), "w").write(more())
+print("built")

@@ -3,130 +3,200 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>More services: getting your business online</title>
-<meta name="claude:search" content="A short price list of small online-presence services for Ugandan businesses, such as Google Maps listing and WhatsApp Business setup, priced in Uganda shillings.">
+<title>Get your business online | Kampala, Uganda</title>
+<meta name="claude:search" content="A price list of small setups that help a Ugandan business get online: Google Maps listing, WhatsApp Business, social pages, business email, a mobile money pay link, an order form and a cloud server, plus a starter bundle. Same dark green and coral design as the main portfolio site.">
+<meta name="description" content="Google Maps listing, WhatsApp Business, social pages, business email and mobile money pay links for Ugandan businesses, with clear prices.">
+<meta property="og:title" content="Get your business online | Kampala, Uganda">
+<meta property="og:description" content="Google Maps listing, WhatsApp Business, social pages, business email and mobile money pay links for Ugandan businesses, with clear prices.">
+<meta property="og:image" content="https://fayth7.github.io/shots/portfolio-1600x1200.png">
+<meta name="theme-color" content="#00463c">
+<script>{const t=new URLSearchParams(location.search).get('theme');if(t==='graphite'||t==='navy')document.documentElement.dataset.pal=t}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#10201c,#e8f0ec);--mut:light-dark(#4a5c57,#9fb3ad);--g:#00463c;--lime:#e6f5c8;--cor:#ff6f59;--line:light-dark(#d9e3df,#22332e);--card:light-dark(#f4f8f6,#13211d)}
+:root{color-scheme:light dark;
+ --d:#00463c;--d2:#03382f;--p:#0f5a4e;--p2:#11695b;--p3:#0a4a40;--l:#e6f5c8;--c:#ff6f59;--ci:#2a0d07;--k1:#f4fbe6;--k2:#c9e89a;--onm:#cfe5dd;
+ --bg:light-dark(#ffffff,#0b1512);--soft:light-dark(#f3f7f4,#111d19);--card:light-dark(#ffffff,#15231f);--ink:light-dark(#10201c,#e8f0ec);--mut:light-dark(#4a5c57,#9fb3ad);--line:light-dark(#dfe7e3,#22332e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-pal=graphite]{--d:#26292e;--d2:#1d2024;--p:#34383f;--p2:#3b4048;--p3:#2a2e34;--l:#e9dfcc;--c:#d9805f;--ci:#2a160d;--k1:#f1ece2;--k2:#e0d4bb;--onm:#d6d2ca;
+ --bg:light-dark(#ffffff,#141518);--soft:light-dark(#f5f3ef,#1b1d20);--card:light-dark(#ffffff,#212327);--ink:light-dark(#1c1d20,#ece8e1);--mut:light-dark(#5a5650,#aaa59c);--line:light-dark(#e6e1d8,#2e3238)}
+:root[data-pal=navy]{--d:#14233b;--d2:#0e1a2e;--p:#1f3354;--p2:#263e66;--p3:#18294a;--l:#cfe3ff;--c:#f5b14c;--ci:#2b1a02;--k1:#eef5ff;--k2:#a9c9f5;--onm:#c9d6ea;
+ --bg:light-dark(#ffffff,#0b111d);--soft:light-dark(#f3f6fb,#111a2a);--card:light-dark(#ffffff,#162236);--ink:light-dark(#121a2a,#e8eef8);--mut:light-dark(#4f5b70,#a3b1c8);--line:light-dark(#dde4ef,#24304a)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.08;margin:0}
-a{color:inherit}
-.w{max-width:1240px;margin:0 auto;padding:0 20px}
-header{background:var(--g);color:#fff}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:56px 0 48px}
-.hero h1{font-size:clamp(34px,5vw,52px);color:#fff}
-.hero p{color:var(--lime);font-size:17px;max-width:34em;margin:18px 0 0}
-.contact{margin-top:22px;font-size:14px;color:#cfe6dd}
-.contact b{color:#fff}
-svg{display:block;width:100%;height:auto}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #2c6b60;padding:18px 0 26px;gap:16px}
-.figs div{font-size:13px;color:#cfe6dd}.figs b{display:block;font:700 26px/1.1 "Inter Tight",sans-serif;color:#fff}
-section{padding:48px 0;border-bottom:1px solid var(--line)}
-section h2{font-size:clamp(26px,3.4vw,36px)}
-.lead{color:var(--mut);max-width:44em;margin:10px 0 0}
-.tag{display:inline-block;font-size:13px;color:var(--g);background:var(--lime);border-radius:4px;padding:2px 8px;margin:14px 8px 0 0}
-:root[data-theme=dark] .tag{color:#0d1714}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
-.cols div{background:var(--card);border-radius:8px;padding:18px}
-.cols h3{font-size:18px;margin-bottom:6px}
-.cols p{margin:0;color:var(--mut);font-size:15px}
-.link{font-weight:600;color:var(--g)}
-:root[data-theme=dark] .link{color:var(--lime)}
-ul.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px;padding:0;margin:22px 0 0;list-style:none}
-ul.sk li{border-top:2px solid var(--g);padding-top:8px}ul.sk b{display:block}
-ul.sk span{color:var(--mut);font-size:15px}
-footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
-.ro{background:var(--card)}
-.ro .cols div{background:var(--bg)}
-.flow{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
-.flow li{position:relative;padding:16px 26px 16px 16px;background:var(--g);color:#fff;font-size:14px;line-height:1.4}
-.flow li:nth-child(even){background:#0f5a4e}
-.flow li:first-child{border-radius:8px 0 0 8px}.flow li:last-child{border-radius:0 8px 8px 0;background:var(--cor);color:#2a0d07}
-.flow li:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;margin-top:-10px;width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:10px solid var(--lime);z-index:1}
-.flow b{display:block;font:700 16px/1.2 "Inter Tight",sans-serif;margin-bottom:4px}
-.flow span{color:var(--lime)}.flow li:last-child span{color:#2a0d07}
-.side{margin-top:10px;font-size:14px;color:var(--mut)}.side b{color:var(--cor)}
-.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:26px}
-.svc>div{border:2px solid var(--g);border-radius:10px;padding:20px;display:flex;flex-direction:column}
-:root[data-theme=dark] .svc>div{border-color:#2c6b60}
-.svc h3{font-size:21px;margin-bottom:6px}
-.svc p{margin:0 0 12px;color:var(--mut);font-size:15px}
-.svc ul{margin:0 0 14px;padding-left:20px;font-size:15px}
-.price{margin-top:auto;display:flex;flex-wrap:wrap;column-gap:12px;row-gap:2px;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
-.price b{white-space:nowrap;font:700 26px "Inter Tight",sans-serif;color:var(--g)}:root[data-theme=dark] .price b{color:var(--lime)}
-.price span{color:var(--mut);font-size:14px}
-.cta{display:inline-block;margin-top:26px;background:var(--cor);color:#2a0d07;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:8px}
-.cta2{display:inline-block;margin-top:22px;background:#fff;color:var(--g);font-weight:600;text-decoration:none;padding:12px 22px;border-radius:8px}
-@media(max-width:860px){.svc{grid-template-columns:minmax(0,1fr)}}
-.more{display:inline-block;margin:26px 0 0 18px;color:var(--g);font-weight:600}:root[data-theme=dark] .more{color:var(--lime)}
-@media(max-width:600px){.more{margin-left:0;display:block}}
-.wa{display:inline-block;margin:26px 0 0 12px;background:#25d366;color:#06301a;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:8px}
-@media(max-width:600px){.wa{margin-left:0}}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.cols,ul.sk{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:minmax(0,1fr)}.flow li{padding:14px 16px}.flow li:first-child{border-radius:8px 8px 0 0}.flow li:last-child{border-radius:0 0 8px 8px}.flow li:not(:last-child)::after{display:none}}
-
-/* services redesign (14 Dec) */
-.svcsec{background:var(--g);color:#fff;border-bottom:0;position:relative;overflow:hidden}
-.svcsec:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 92% 8%,rgba(230,245,200,.16),transparent 38%),radial-gradient(circle at 4% 96%,rgba(255,111,89,.16),transparent 34%);pointer-events:none}
-.svcsec .w{position:relative}
-.svcsec h2{color:#fff}.svcsec .lead{color:#cfe5dd}.svcsec .side{color:#a9cbc0;margin-top:20px}
-.kick{display:inline-block;color:var(--lime);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
-.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
-.svc>div{background:#fff;color:#10201c;border-radius:14px;padding:22px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform .15s}
-.svc>div:hover{transform:translateY(-3px)}
-.svc h3{font-size:20px;margin:12px 0 6px}
-.svc p{margin:0 0 12px;color:#4a5c57;font-size:15px}
-.svc ul{margin:0 0 16px;padding-left:20px;font-size:15px}
-.ic{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--lime);color:var(--g)}.ic svg{width:26px;height:26px}
-.price{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:12px;row-gap:2px;border-top:1px solid #e1ebe6;padding-top:12px}
-.price b{white-space:nowrap;font:700 22px "Inter Tight",sans-serif;color:var(--g)}
-.price span{color:#5b6d68;font-size:14px}
-.svc>div.feat{grid-column:1/-1;background:var(--lime);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 34px;padding:28px}
-.feat .tagx{display:inline-block;background:var(--cor);color:#2a0d07;font-weight:600;font-size:12px;padding:4px 10px;border-radius:20px;margin-left:10px;vertical-align:middle}
-.feat h3{font-size:26px}.feat .ic{background:var(--g);color:var(--lime)}
-.feat ul{columns:1;margin-top:6px}.feat .price{grid-column:1/-1;border-color:#c9dcb0}.feat .price b{font-size:28px}
-.feat .proof{font-size:14px;color:#2c4a42;background:rgba(255,255,255,.6);border-radius:8px;padding:10px 12px;margin-top:4px}
-.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:30px}
-.btns a{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;padding:14px 24px;border-radius:10px}
-.btns .cta{background:var(--cor);color:#2a0d07;margin:0}
-.btns .wa{background:#25d366;color:#06301a;margin:0}
-.btns .more{color:var(--lime);margin:0 0 0 6px;padding:14px 6px;text-decoration:underline}
-.reach{margin-top:14px;font-size:13px;color:#8fb5a9}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.08;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(30px,4.2vw,48px)}h3{font-size:20px}
+a{color:inherit}img{max-width:100%;display:block}
+.w{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(56px,8vw,112px) 0}
+.dark{background:var(--d);color:#fff}.dark .lead{color:var(--onm)}
+.deep{background:var(--d2);color:#fff}.deep .lead{color:var(--onm)}
+.soft{background:var(--soft)}
+.lead{color:var(--mut);font-size:18px;max-width:40em;margin:14px 0 0}
+.over{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--c);margin-bottom:12px}
+.dark .over,.deep .over{color:var(--l)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;white-space:nowrap;transition:transform .15s,background .15s}
+button.btn{font:600 16px Inter,sans-serif}.btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.b1{background:var(--c);color:var(--ci)}.b2{background:#fff;color:var(--d)}.b3{border-color:var(--l);color:#fff;background:transparent}.bwa{background:#25d366;color:#06301a}
+.btn .ic2{display:inline-flex}.btn svg{width:19px;height:19px}
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--d) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav.top .w{display:flex;align-items:center;gap:22px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 19px "Inter Tight",sans-serif;margin-right:auto}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--l);display:grid;place-items:center}
+.brand i b{width:10px;height:10px;border-radius:50%;background:var(--d);box-shadow:0 0 0 4px color-mix(in srgb,var(--d) 25%,transparent)}
+.brand small{font:500 13px Inter,sans-serif;color:var(--onm)}
+nav.top .lk{display:flex;gap:22px}nav.top .lk a{color:var(--onm);text-decoration:none;font-size:15px;font-weight:500}nav.top .lk a:hover{color:#fff}
+nav.top .btn{min-height:40px;padding:0 18px;font-size:15px}
+@media(max-width:860px){nav.top .lk{display:none}.brand small{display:none}}
+/* hero */
+.hero{background:var(--d);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 30%,color-mix(in srgb,var(--l) 14%,transparent),transparent 70%),radial-gradient(40% 50% at 0% 100%,color-mix(in srgb,var(--c) 12%,transparent),transparent 70%);pointer-events:none}
+.hero .w{position:relative}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:40px;align-items:center;padding:clamp(40px,6vw,84px) 0 clamp(32px,4vw,56px)}
+.hero h1{font-size:clamp(38px,5.4vw,64px);letter-spacing:-.025em}
+.hero p.sub{color:var(--onm);font-size:18.5px;max-width:33em;margin:22px 0 0}
+.avail{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);border-radius:999px;padding:7px 14px 7px 10px;font-size:14px;color:var(--onm);margin-bottom:22px}
+.avail i{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 #3ddc8488;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px #3ddc8400}100%{box-shadow:0 0 0 0 #3ddc8400}}
+.hb{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.12);padding:26px 0 34px}
+.figs div{padding:0 18px;border-left:1px solid rgba(255,255,255,.12)}.figs div:first-child{border-left:0;padding-left:0}
+.figs b{display:block;font:700 clamp(26px,3vw,36px)/1.1 "Inter Tight",sans-serif;color:var(--l)}
+.figs span{font-size:14px;color:var(--onm)}
+@media(max-width:900px){.hg{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.figs div:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:420px){.hb .btn{flex:1;padding:0 12px}}
+/* marquee */
+.mq{background:var(--d2);color:var(--onm);overflow:hidden;border-top:1px solid rgba(255,255,255,.06);padding:18px 0}
+.mq .tr{display:flex;width:max-content;gap:44px;animation:mq 45s linear infinite}
+.mq span{font:600 16px "Inter Tight",sans-serif;white-space:nowrap;display:flex;align-items:center;gap:44px}
+.mq span:after{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* work */
+.case{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:44px}
+.browser{border-radius:14px;background:var(--card);box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px var(--line);overflow:hidden;transform:perspective(1400px) rotateY(4deg);transition:transform .4s}
+.browser:hover{transform:none}
+.bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:var(--soft);border-bottom:1px solid var(--line)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.browser img{width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:top}
+.bar span{margin-left:12px;flex:1;max-width:280px;background:var(--bg);border-radius:6px;padding:3px 12px;font-size:13px;color:var(--mut)}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:24px}
+.feats>div{display:flex;gap:12px}
+.feats .ck{flex:none;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);display:grid;place-items:center;margin-top:2px}
+.feats .ck svg{width:15px;height:15px}
+.feats b{display:block;font-size:15.5px}.feats p{margin:2px 0 0;color:var(--mut);font-size:14.5px;line-height:1.5}
+.feats.f3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px}
+@media(max-width:960px){.feats.f3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.feats.f3{grid-template-columns:minmax(0,1fr)}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.deep .tags span{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:var(--onm)}
+.case h3{font-size:clamp(26px,3vw,34px)}
+.case .lead{font-size:17px}
+.lnk{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--c);text-decoration:none;margin-top:18px}.lnk svg{width:18px;height:18px}
+.deep .feats p{color:var(--onm)}.deep .feats .ck{background:color-mix(in srgb,var(--l) 16%,transparent);color:var(--l)}
+/* red orchid flow visual */
+.flowv{background:linear-gradient(160deg,var(--p),var(--p3));border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:26px;box-shadow:0 30px 60px -24px rgba(0,0,0,.5)}
+.st{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;position:relative;padding-bottom:20px}
+.st:not(:last-of-type):before{content:"";position:absolute;left:21px;top:46px;bottom:0;border-left:2px dashed color-mix(in srgb,var(--l) 45%,transparent)}
+.st .ic{width:44px;height:44px;border-radius:12px;background:var(--l);color:var(--d);display:grid;place-items:center}.st .ic svg{width:22px;height:22px}
+.st b{display:block;color:#fff;margin-top:2px}.st span{color:var(--onm);font-size:14.5px}
+.sms{margin:4px 0 0 58px;background:#fff;color:#1d2b27;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:14px;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
+.sms small{display:block;color:#6b7a76;font-size:12.5px;margin-top:4px}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+.sv{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.sv:hover{transform:translateY(-4px);box-shadow:0 22px 44px -22px rgba(0,0,0,.3)}
+.ic{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--d) 10%,var(--card));color:var(--d)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sv .ic{color:var(--l)}}:root[data-theme=dark] .sv .ic{color:var(--l)}
+.ic svg{width:25px;height:25px}
+.sv h3{margin:16px 0 6px}.sv p{margin:0 0 14px;color:var(--mut);font-size:15px}
+.sv ul{list-style:none;margin:0 0 18px;padding:0;font-size:15px}
+.sv li{padding-left:24px;position:relative;margin:6px 0}.sv li:before{content:"";position:absolute;left:2px;top:9px;width:10px;height:6px;border-left:2px solid var(--c);border-bottom:2px solid var(--c);transform:rotate(-45deg)}
+.pr{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px}
+.pr b{font:700 22px "Inter Tight",sans-serif;white-space:nowrap}.pr small{font-size:13px;color:var(--mut);font-weight:500;margin-right:4px}.pr span{color:var(--mut);font-size:14px}
+.sv.ft{grid-column:1/-1;background:var(--d);color:#fff;border:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 48px;padding:clamp(26px,4vw,40px);position:relative;overflow:hidden}
+.sv.ft:after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--l) 22%,transparent),transparent 70%)}
+.sv.ft .ic{background:var(--l);color:var(--d)}.sv.ft h3{font-size:clamp(24px,3vw,32px)}.sv.ft p{color:var(--onm)}
+.sv.ft ul{font-size:16px;align-self:center;position:relative;z-index:1}.sv.ft li:before{border-color:var(--l)}
+.sv.ft .pr{grid-column:1/-1;border-color:rgba(255,255,255,.15)}.sv.ft .pr span,.sv.ft .pr small{color:var(--onm)}.sv.ft .pr b{font-size:28px;color:var(--l)}
+.pill{display:inline-block;background:var(--c);color:var(--ci);font:600 12.5px Inter,sans-serif;padding:4px 11px;border-radius:999px;vertical-align:middle;margin-left:8px}
+.proof{font-size:14.5px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;margin-top:14px}
+.note{color:var(--mut);font-size:14.5px;margin-top:22px}
+.svcact{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.svcact .more{font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:12px 6px}
 @media(max-width:960px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.svc{grid-template-columns:minmax(0,1fr)}.svc>div.feat{grid-template-columns:minmax(0,1fr);padding:22px}.btns a{width:100%;justify-content:center}.btns .more{margin:0}}
+@media(max-width:680px){.svc{grid-template-columns:minmax(0,1fr)}.sv.ft{grid-template-columns:minmax(0,1fr)}.case{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:minmax(0,1fr)}.browser{transform:none}}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:48px;position:relative}
+.steps:before{content:"";position:absolute;top:31px;left:6%;right:6%;border-top:2px dashed var(--line)}
+.steps div{position:relative}
+.steps .ic{width:64px;height:64px;border-radius:50%;background:var(--card);border:2px solid var(--line);color:var(--c);box-shadow:0 0 0 8px var(--soft)}
+.steps h3{margin:18px 0 6px;font-size:19px}.steps p{margin:0;color:var(--mut);font-size:15px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.why b{display:block;font:700 19px "Inter Tight",sans-serif;margin-bottom:6px}.why span{color:var(--mut);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.steps:before{display:none}.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+/* faq */
+.fq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font:600 18px "Inter Tight",sans-serif;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font:500 22px Inter,sans-serif;transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg);background:var(--c);color:var(--ci)}
+details p{margin:0 0 18px;color:var(--mut);max-width:40em}
+@media(max-width:860px){.fq{grid-template-columns:minmax(0,1fr);gap:20px}}
+/* booking */
+.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+.bk .direct{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.bk .reach{margin-top:16px;font-size:14px;color:var(--onm);opacity:.8}
+.form{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(22px,3vw,32px);box-shadow:0 40px 80px -30px rgba(0,0,0,.5);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form h3{grid-column:1/-1;font-size:22px}
+.form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.form select,.form input{font:16px Inter,sans-serif;padding:0 14px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.form .full{grid-column:1/-1}
+.form .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}.form .row .btn{flex:1}
+.form .msg{grid-column:1/-1;margin:0;color:var(--mut);font-size:14px;min-height:1.2em}
+.form .hrs{grid-column:1/-1;margin:-6px 0 0;color:var(--mut);font-size:14px}
+@media(max-width:860px){.bk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.form{grid-template-columns:minmax(0,1fr)}}
+/* footer */
+footer{background:var(--d2);color:var(--onm);padding:56px 0 28px;font-size:15px}
+footer .g{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{color:#fff;font:600 15px Inter,sans-serif;margin:0 0 12px}
+footer a{display:block;color:var(--onm);text-decoration:none;margin:6px 0}footer a:hover{color:#fff}
+footer .brand{margin-bottom:12px}
+footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:20px;font-size:13.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:760px){footer .g{grid-template-columns:repeat(2,minmax(0,1fr))}footer .g>div:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.mq .tr{flex-wrap:wrap;width:auto}}
 </style>
 </head>
 <body>
-<section class="svcsec" style="min-height:100vh"><div class="w">
- <a class="kick" style="text-decoration:none" href="index.html#services">← Main services</a>
- <h2>Get your business online</h2>
- <p class="lead">Let's get your business online: simple setups that help customers find you, contact you and pay you.</p>
- <div class="svc">
-  <div class="feat"><div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span><h3>Starter bundle <span class="tagx">Best value</span></h3><p>Google Maps listing, WhatsApp Business and Facebook + Instagram pages, set up together.</p></div>
-   <ul><li>Customers find you on Google Maps</li><li>They message you on WhatsApp Business</li><li>Your pages look professional and match</li></ul>
-   <div class="price"><b>UGX 400,000</b><span>about $92 · 5–7 days</span></div></div>
-  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg></span><h3>Google Maps listing</h3><p>Your business on Google Maps and Google search: verified, with photos, opening hours and a call button.</p>
-   <div class="price"><b>UGX 150,000</b><span>about $34 · 2–5 days</span></div></div>
-  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><h3>WhatsApp Business setup</h3><p>Business profile, product catalogue, greeting and away messages, and quick replies.</p>
-   <div class="price"><b>UGX 150,000</b><span>about $34 · 1–2 days</span></div></div>
-  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><h3>Facebook, Instagram and TikTok pages</h3><p>Business pages set up with your logo, details and contact buttons, linked together.</p>
-   <div class="price"><b>UGX 200,000</b><span>about $46 · 2–3 days</span></div></div>
-  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><h3>Business email</h3><p>Professional email on your own domain, like info@yourbusiness.co.ug, on your phone and computer. Domain cost extra.</p>
-   <div class="price"><b>UGX 200,000</b><span>about $46 · 1–3 days</span></div></div>
-  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4M9.5 9.5l2 2 3.5-4"/></svg></span><h3>Mobile money payment link</h3><p>A pay button on your website or WhatsApp so customers can pay you by mobile money.</p>
-   <div class="price"><b>UGX 300,000</b><span>about $69 · 3–5 days</span></div></div>
-  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><h3>Online order or booking form</h3><p>A simple form on your website that sends each order or booking straight to your WhatsApp.</p>
-   <div class="price"><b>UGX 250,000</b><span>about $57 · 2–4 days</span></div></div>
-  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><h3>Cloud server, running 24/7</h3><p>A cloud server set up for your app, script or bot, so it runs day and night and restarts by itself.</p>
-   <div class="price"><b>UGX 200,000</b><span>about $46 · 1–3 days</span></div></div>
- </div>
- <div class="btns">
-  <a class="cta" href="mailto:flexflakes@gmail.com?subject=Business%20online%20setup">Email me</a>
-  <a class="wa" href="https://wa.me/256789442144?text=Hello%2C%20I%27d%20like%20to%20get%20my%20business%20online" target="_blank" rel="noopener">Chat on WhatsApp</a>
- </div>
- <p class="reach">flexflakes@gmail.com · +256 789 442144</p>
+<nav class="top"><div class="w">
+ <a class="brand" href="index.html"><i><b></b></i>Fayth7<small>· automation & software</small></a>
+ <div class="lk"><a href="index.html#work">Work</a><a href="index.html#services">Services</a><a href="index.html#process">Process</a><a href="index.html#faq">FAQ</a></div>
+ <a class="btn b1" href="index.html#book">Book a call</a>
+</div></nav>
+<header class="hero"><div class="w" style="padding:clamp(40px,6vw,80px) max(5vw,16px)">
+ <div class="over" style="color:var(--l)"><a href="index.html#services" style="text-decoration:none">← Main services</a></div>
+ <h1 style="max-width:14em">Get your business online</h1>
+ <p class="sub">Simple setups that help customers find you, contact you and pay you.</p>
+</div></header>
+<section class="band soft" style="padding-top:48px"><div class="w">
+ <div class="svc" style="margin-top:0"><div class="sv ft"><div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span><h3 style="margin-top:16px">Starter bundle <span class="pill">Best value</span></h3><p style="margin-top:8px">Google Maps listing, WhatsApp Business and Facebook + Instagram pages, set up together.</p></div>
+  <ul><li>Customers find you on Google Maps</li><li>They message you on WhatsApp Business</li><li>Your pages look professional and match</li></ul><div class="pr"><b>UGX 400,000</b><span>about $92 · 5–7 days</span></div></div><div class="sv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg></span><h3>Google Maps listing</h3><p>Your business on Google Maps and Google search: verified, with photos, opening hours and a call button.</p><div class="pr"><b>UGX 150,000</b><span>about $34 · 2–5 days</span></div></div><div class="sv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><h3>WhatsApp Business setup</h3><p>Business profile, product catalogue, greeting and away messages, and quick replies.</p><div class="pr"><b>UGX 150,000</b><span>about $34 · 1–2 days</span></div></div><div class="sv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><h3>Facebook, Instagram and TikTok pages</h3><p>Business pages set up with your logo, details and contact buttons, linked together.</p><div class="pr"><b>UGX 200,000</b><span>about $46 · 2–3 days</span></div></div><div class="sv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><h3>Business email</h3><p>Professional email on your own domain, like info@yourbusiness.co.ug. Domain cost extra.</p><div class="pr"><b>UGX 200,000</b><span>about $46 · 1–3 days</span></div></div><div class="sv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4M9.5 9.5l2 2 3.5-4"/></svg></span><h3>Mobile money payment link</h3><p>A pay button on your website or WhatsApp so customers can pay you by mobile money.</p><div class="pr"><b>UGX 300,000</b><span>about $69 · 3–5 days</span></div></div><div class="sv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><h3>Online order or booking form</h3><p>A simple form on your website that sends each order or booking straight to your WhatsApp.</p><div class="pr"><b>UGX 250,000</b><span>about $57 · 2–4 days</span></div></div><div class="sv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><h3>Cloud server, running 24/7</h3><p>A cloud server set up for your app, script or bot, so it runs day and night and restarts by itself.</p><div class="pr"><b>UGX 200,000</b><span>about $46 · 1–3 days</span></div></div></div>
+ <div class="svcact"><a class="btn b1" href="index.html#book">Book a free call</a><a class="btn bwa" href="https://wa.me/256789442144?text=Hello%2C%20I%27d%20like%20to%20get%20my%20business%20online" target="_blank" rel="noopener"><span class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.6c.3 2.8 3.1 5.6 6 6l1-1.3-1.8-1-.9.8c-1-.4-2.4-1.8-2.8-2.8l.8-.9-1-1.8z"/></svg></span>Chat on WhatsApp</a></div>
 </div></section>
+<footer><div class="w">
+ <div class="g">
+  <div><a class="brand" href="index.html"><i><b></b></i>Fayth7</a><p style="margin:0;max-width:26em">Freelance developer in Kampala building business automation, payment systems, ERP, dashboards and the servers they run on.</p></div>
+  <div><h4>Services</h4><a href="index.html#services">Business automation</a><a href="index.html#services">Websites and chatbots</a><a href="index.html#services">Dashboards</a><a href="more.html">Get your business online</a></div>
+  <div><h4>Work</h4><a href="index.html#work">Hytyde</a><a href="index.html#orchid">Red Orchid ERP</a><a href="index.html#process">How I work</a></div>
+  <div><h4>Contact</h4><a href="mailto:flexflakes@gmail.com">Email</a><a href="https://wa.me/256789442144?text=Hello" target="_blank" rel="noopener">WhatsApp</a><a href="index.html#book">Book a call</a></div>
+ </div>
+ <div class="cp"><span>© 2026 Fayth7 · Kampala, Uganda</span><span>Live work: hytyde.io · app.redorchid.co.ug</span></div>
+</div></footer>
 </body>
 </html>
