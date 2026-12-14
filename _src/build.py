@@ -128,6 +128,48 @@ nav.top .btn{min-height:40px;padding:0 18px;font-size:15px}
 .st b{display:block;color:#fff;margin-top:2px}.st span{color:var(--onm);font-size:14.5px}
 .sms{margin:4px 0 0 58px;background:#fff;color:#1d2b27;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:14px;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
 .sms small{display:block;color:#6b7a76;font-size:12.5px;margin-top:4px}
+/* live demos */
+.demos{margin-top:clamp(36px,5vw,56px);padding-top:clamp(32px,4vw,48px);border-top:1px solid rgba(255,255,255,.12)}
+.hd2{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px}
+.hd2 h4{margin:10px 0 0;font:700 clamp(26px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;color:#fff}
+.hd2 p{margin:0;color:var(--onm);font-size:15.5px;max-width:26em}
+.livep{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,#3ddc84 16%,transparent);color:#8ff0bb;border:1px solid color-mix(in srgb,#3ddc84 40%,transparent);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.livep i,.dm .lv i,.tryd i{width:8px;height:8px;border-radius:50%;background:#3ddc84;animation:ping 2s infinite}
+.dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.dm{position:relative;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;text-decoration:none;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);transition:transform .25s,border-color .25s,box-shadow .25s}
+.dm:hover{transform:translateY(-6px);border-color:var(--l);box-shadow:0 30px 60px -28px rgba(0,0,0,.7)}
+.dm .shot{position:relative;height:clamp(200px,22vw,270px);overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--l) 26%,var(--p)),var(--p3))}
+.dm .lap{position:absolute;left:7%;right:7%;top:26px;border-radius:10px 10px 0 0;overflow:hidden;background:#fff;box-shadow:0 20px 40px -12px rgba(0,0,0,.55);transition:transform .35s}
+.dm .lap .bar{padding:7px 10px;gap:5px}.dm .lap .bar i{width:8px;height:8px}.dm .lap .bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;padding:1px 9px;max-width:220px;color:#5b6d68;background:#fff}
+.dm .lap .bar{background:#eef2f0;border-color:#dfe7e3}
+.dm img{width:100%;height:auto}
+.dm:hover .lap{transform:translateY(-8px) scale(1.02)}
+.dm .ph{position:absolute;top:24px;width:46%;max-width:190px;border-radius:26px;padding:7px;background:#0d1110;box-shadow:0 24px 40px -14px rgba(0,0,0,.65);transition:transform .35s}
+.dm .ph img{border-radius:20px}
+.dm .ph:before{content:"";position:absolute;top:13px;left:50%;width:44px;height:6px;margin-left:-22px;border-radius:6px;background:#000;z-index:1}
+.dm .ph.a{left:50%;transform:translateX(-50%)}
+.dm:hover .ph.a{transform:translateX(-50%) translateY(-8px)}
+.dm .lv{position:absolute;top:14px;right:14px;z-index:2;display:inline-flex;align-items:center;gap:7px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px}
+.dm .dt{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dm .dt b{font:700 21px "Bricolage Grotesque",sans-serif}
+.dm .dt span{color:var(--onm);font-size:15px;line-height:1.5}
+.dm .ft2{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.dm .ft2 small{color:var(--onm);opacity:.8;font-size:13px}
+.dm .go{display:inline-flex;align-items:center;gap:6px;background:var(--l);color:var(--d);font-weight:700;font-size:14.5px;padding:9px 16px;border-radius:999px;white-space:nowrap;transition:gap .2s}
+.dm:hover .go{gap:10px}.dm .go svg{width:16px;height:16px}
+.dm .dt .go{color:var(--d)}.dm.hot .dt .go{background:var(--c);color:var(--ci)}
+.dm .ft2 small{white-space:nowrap}
+.dm.side .ph{top:52px}
+.dg .row2{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.dm.side{flex-direction:row}
+.dm.side .shot{width:44%;flex:none;height:auto;min-height:300px}
+.dm.side .ph{width:72%;max-width:180px}
+.tryd{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:var(--l);font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--l) 40%,transparent);padding:6px 0}
+.tryd:hover{border-color:var(--l)}
+.plink{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:600;color:var(--l);text-decoration:none}.plink:hover{text-decoration:underline}
+.sv .plink{color:var(--c);margin:-6px 0 16px}
+@media(max-width:900px){.dg,.dg .row2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.dm.side{flex-direction:column}.dm.side .shot{width:auto;min-height:0;height:280px}.dm.side .ph{width:52%}}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
 .sv{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
@@ -232,10 +274,10 @@ def footer(base=""):
  <div class="g">
   <div><a class="brand" href="{base or '#'}"><i><b></b></i>Fayth</a><p style="margin:0;max-width:26em">Freelance developer in Kampala building business automation, payment systems, ERP, dashboards and the servers they run on.</p></div>
   <div><h4>Services</h4><a href="{base}#services">Business automation</a><a href="{base}#services">Websites and chatbots</a><a href="{base}#services">Dashboards</a><a href="more.html">Get your business online</a></div>
-  <div><h4>Work</h4><a href="{base}#orchid">Red Orchid ERP</a><a href="{base}#work">Hytyde</a><a href="{base}#process">How I work</a></div>
+  <div><h4>Work</h4><a href="{base}#orchid">Red Orchid ERP</a><a href="{base}#demos">Live ERP demos</a><a href="{base}#work">Hytyde</a><a href="{base}#process">How I work</a></div>
   <div><h4>Contact</h4><a href="mailto:{MAIL}">Email</a><a href="{WA}Hello" target="_blank" rel="noopener">WhatsApp</a><a href="{base}#book">Book a call</a></div>
  </div>
- <div class="cp"><span>© 2026 Fayth</span><span>Live work: hytyde.io · app.redorchid.co.ug</span></div>
+ <div class="cp"><span>© 2026 Fayth</span><span>Live work: hytyde.io · Red Orchid demos</span></div>
 </div></footer>
 '''
 
@@ -246,7 +288,8 @@ def price(usd=None, ugx=None, tail=""):
 
 def card(k, t, d, pts, pr):
     li = "".join(f"<li>{e(x)}</li>" for x in pts)
-    return f'<div class="sv">{ic(k)}<h3>{e(t)}</h3><p>{e(d)}</p>{"<ul>"+li+"</ul>" if pts else ""}{pr}</div>'
+    demo = '<a class="plink" href="#demos">See a live dashboard demo →</a>' if t == "Dashboards" else ""
+    return f'<div class="sv">{ic(k)}<h3>{e(t)}</h3><p>{e(d)}</p>{"<ul>"+li+"</ul>" if pts else ""}{demo}{pr}</div>'
 
 SERV = [
  ("web", "Business website", "A fast, mobile-friendly website for your business, ready for Google search.", ["Your own domain (.co.ug or .com)", "WhatsApp and call buttons", "Google Maps location and contact form"], 200, "5–10 days"),
@@ -275,7 +318,7 @@ FAQ = [("How much will my project cost?", "The prices on this page are starting 
 def services_section():
     ft = f'''<div class="sv ft"><div>{ic("auto")}<h3 style="margin-top:16px">Business automation <span class="pill">Full system</span></h3>
   <p style="margin-top:8px">Your daily operations running on their own: who paid, how much, for what, and what happens next.</p>
-  <p class="proof">Built for Red Orchid, a motorcycle lease business: payments matched to riders automatically, nightly charges, SMS reminders and repossessions. In daily use.</p></div>
+  <p class="proof">Built for Red Orchid, a motorcycle lease business: payments matched to riders automatically, nightly charges, SMS reminders and repossessions. In daily use.</p><a class="plink" href="#demos">Try the Red Orchid demos →</a></div>
   <ul><li>Payment cycles: every payment matched to the right payer</li><li>Custom apps for your staff, agents and customers</li><li>Stock taking and inventory</li><li>Product catalogue and online shop with checkout</li><li>Reports, statements and reminders by SMS</li></ul>
   {price(500, tail="priced per project")}</div>'''
     cards = "".join(card(k, t, d, p, price(u, tail=dd)) for k, t, d, p, u, dd in SERV)
@@ -328,6 +371,24 @@ def book_section():
 </div></section>
 '''
 
+
+DEMOS_HTML = """ <div class="demos" id="demos">
+  <div class="hd2"><div><span class="livep"><i></i>Live demos</span><h4>Try Red Orchid yourself</h4></div><p>The real screens, running on sample data. Open any of them; no sign-up needed.</p></div>
+  <div class="dg">
+   <a class="dm hot" href="https://test-app.redorchid.co.ug" target="_blank" rel="noopener"><div class="shot"><span class="lv"><i></i>Live demo</span><div class="lap"><div class="bar"><i></i><i></i><i></i><span>test-app.redorchid.co.ug</span></div><img src="shots/demo-admin.webp" alt="Red Orchid admin dashboard with motorcycles, leases, riders, lease balance and monthly revenue" loading="lazy" width="1200" height="750"></div></div>
+    <div class="dt"><b>Admin dashboard</b><span>Fleet, leases, revenue against target, unmatched payments, repossessions and rider statements in one view.</span><div class="ft2"><small>Best on a computer</small><span class="go">Open demo ARROW</span></div></div></a>
+   <a class="dm" href="https://test-app.redorchid.co.ug/financial-dashboard" target="_blank" rel="noopener"><div class="shot"><span class="lv"><i></i>Live demo</span><div class="lap"><div class="bar"><i></i><i></i><i></i><span>test-app.redorchid.co.ug/financial-dashboard</span></div><img src="shots/demo-finance.webp" alt="Red Orchid financial dashboard with contract value, total collected, outstanding balance and expected income" loading="lazy" width="1200" height="750"></div></div>
+    <div class="dt"><b>Financial dashboard</b><span>For the owners: expected against collected income by day, week and month, arrears and overpayments.</span><div class="ft2"><small>Best on a computer</small><span class="go">Open demo ARROW</span></div></div></a>
+   <div class="row2">
+    <a class="dm side" href="https://test-agent.redorchid.co.ug" target="_blank" rel="noopener"><div class="shot"><span class="lv"><i></i>Live</span><div class="ph a"><img src="shots/demo-agent.webp" alt="Field agent app showing riders by risk, overdue riders and today's collections" loading="lazy" width="520" height="1125"></div></div>
+     <div class="dt"><b>Field agent app</b><span>An agent's riders sorted by risk, today's collections, approved repossessions and the weekly target.</span><div class="ft2"><small>Phone or computer</small><span class="go">Open demo ARROW</span></div></div></a>
+    <a class="dm side" href="https://test-rider.redorchid.co.ug" target="_blank" rel="noopener"><div class="shot"><span class="lv"><i></i>Live</span><div class="ph a"><img src="shots/demo-rider.webp" alt="Rider app showing the amount due, days overdue, a pay now button and payment history" loading="lazy" width="520" height="1125"></div></div>
+     <div class="dt"><b>Rider app</b><span>What a rider sees: amount due, a pay-now button, payment history, contract and statements. Just press Sign In.</span><div class="ft2"><small>Best on a phone</small><span class="go">Open demo ARROW</span></div></div></a>
+   </div>
+  </div>
+ </div>
+"""
+
 def index():
     hero_svg = open(os.path.join(H, "hero.svg.html")).read()
     figs = [("24/7", "systems running in production"), ("1", "ERP in daily business use"), ("Live", "platform with paying customers"), ("Auto", "mobile money payments matched")]
@@ -359,6 +420,7 @@ def index():
    <h1>I build automation that runs real money and real businesses.</h1>
    <p class="sub">Freelance developer. I design, build and run the whole thing: business automation, payment systems, dashboards, websites, chatbots and trading bots, and the servers they run on.</p>
    <div class="hb"><a class="btn b2" href="#services">See services</a><a class="btn b3" href="#book">Book a call</a></div>
+   <a class="tryd" href="#demos"><i></i>Try the live ERP demos: dashboards, agent and rider apps</a>
   </div>
 {hero_svg}
  </div>
@@ -382,7 +444,7 @@ def index():
   </div>
  </div>
  <div class="tags"><span>Frappe</span><span>ERPNext</span><span>Python</span><span>MariaDB</span><span>Mobile money API</span><span>SMS gateway</span><span>Scheduled jobs</span><span>PWA</span></div>
-</div>
+{DEMOS_HTML.replace("ARROW", ic("arrow","x")[16:-7])}</div>
  <div class="hyt">
  <div class="case">
   <div class="browser"><div class="bar"><i></i><i></i><i></i><span>hytyde.io/futures</span></div><img src="shots/hytyde-futures.png" alt="Hytyde Futures Bots page with each bot's days running, return, profit, trend chart and status" loading="lazy" width="1613" height="1109"></div>
