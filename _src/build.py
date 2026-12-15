@@ -263,7 +263,7 @@ def nav(base=""):
     links = [("Work", "#work"), ("Services", "#services"), ("Process", "#process"), ("FAQ", "#faq")]
     lk = "".join(f'<a href="{base}{h}">{t}</a>' for t, h in links)
     return f'''<nav class="top"><div class="w">
- <a class="brand" href="{base or '#'}"><i><b></b></i>Fayth<small>· automation & software</small></a>
+ <a class="brand" href="{base or '#'}"><i><b></b></i>Faith Ampwera<small>· software engineer &amp; automation specialist</small></a>
  <div class="lk">{lk}</div>
  <a class="btn b1" href="{base}#book">Book a call</a>
 </div></nav>
@@ -272,12 +272,12 @@ def nav(base=""):
 def footer(base=""):
     return f'''<footer><div class="w">
  <div class="g">
-  <div><a class="brand" href="{base or '#'}"><i><b></b></i>Fayth</a><p style="margin:0;max-width:26em">Freelance developer in Kampala building business automation, payment systems, ERP, dashboards and the servers they run on.</p></div>
+  <div><a class="brand" href="{base or '#'}"><i><b></b></i>Faith Ampwera</a><p style="margin:0;max-width:26em">Freelance developer in Kampala building business automation, payment systems, ERP, dashboards and the servers they run on.</p></div>
   <div><h4>Services</h4><a href="{base}#services">Business automation</a><a href="{base}#services">Websites and chatbots</a><a href="{base}#services">Dashboards</a><a href="more.html">Get your business online</a></div>
   <div><h4>Work</h4><a href="{base}#orchid">Red Orchid ERP</a><a href="{base}#demos">Live ERP demos</a><a href="{base}#work">Hytyde</a><a href="{base}#process">How I work</a></div>
   <div><h4>Contact</h4><a href="mailto:{MAIL}">Email</a><a href="{WA}Hello" target="_blank" rel="noopener">WhatsApp</a><a href="{base}#book">Book a call</a></div>
  </div>
- <div class="cp"><span>© 2026 Fayth</span><span>Live work: hytyde.io · Red Orchid demos</span></div>
+ <div class="cp"><span>© 2026 Faith Ampwera</span><span>Live work: hytyde.io · Red Orchid demos</span></div>
 </div></footer>
 '''
 
@@ -417,8 +417,8 @@ def index():
  <div class="hg">
   <div>
    <div class="avail"><i></i>Available for new projects</div>
-   <h1>I build automation that runs real money and real businesses.</h1>
-   <p class="sub">Freelance developer. I design, build and run the whole thing: business automation, payment systems, dashboards, websites, chatbots and trading bots, and the servers they run on.</p>
+   <h1>I build automation that runs real businesses.</h1>
+   <p class="sub">I am an East Africa-based female software developer specializing in end-to-end development of practical technology solutions. I design, build, deploy, and maintain business automation systems, payment platforms, dashboards, websites, chatbots, and trading bots, as well as the servers and infrastructure that support them.</p>
    <div class="hb"><a class="btn b2" href="#services">See services</a><a class="btn b3" href="#book">Book a call</a></div>
    <a class="tryd" href="#demos"><i></i>Try the live ERP demos: dashboards, agent and rider apps</a>
   </div>
