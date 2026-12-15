@@ -210,6 +210,19 @@ footer a{display:block;color:var(--onm);text-decoration:none;margin:6px 0}footer
 footer .brand{margin-bottom:12px}
 footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:20px;font-size:13.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media(max-width:760px){footer .g{grid-template-columns:repeat(2,minmax(0,1fr))}footer .g>div:first-child{grid-column:1/-1}}
+/* hero diagram pop-ups */
+.hwrap{position:relative}
+.hhint{margin:6px 0 0;text-align:center;font-size:13px;color:var(--onm);opacity:.85}
+.hpop{position:absolute;z-index:20;width:300px;background:#fff;color:#1d2420;border-radius:18px;padding:18px 18px 16px;box-shadow:0 18px 50px rgba(0,0,0,.35);
+ opacity:0;transform:translateY(8px) scale(.94);transform-origin:var(--ox,50%) var(--oy,0);transition:opacity .22s ease,transform .25s cubic-bezier(.2,.9,.3,1.25);pointer-events:none}
+.hpop.show{opacity:1;transform:none;pointer-events:auto}
+.hpop b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;color:var(--d);margin:0 26px 6px 0}
+.hpop p{margin:0 0 12px;font-size:14px;line-height:1.5;color:#3c4741}
+.hpop .uc{background:color-mix(in srgb,var(--l) 30%,#fff);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;color:#26302b}
+.hpop .uc span{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--d);margin-bottom:3px}
+.hpop a{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:700;font-size:14px;color:#fff;background:var(--d);padding:9px 14px;border-radius:999px;text-decoration:none}
+.hpop a:hover{background:var(--p)}
+.hpop .x{position:absolute;top:10px;right:10px;width:28px;height:28px;border:0;border-radius:50%;background:#eef1ee;color:#33403a;font-size:17px;line-height:1;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.mq .tr{flex-wrap:wrap;width:auto}}
 </style>
 </head>
@@ -228,7 +241,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top
    <div class="hb"><a class="btn b2" href="#services">See services</a><a class="btn b3" href="#book">Book a call</a></div>
    <a class="tryd" href="#demos"><i></i>Try the live ERP demos: dashboards, agent and rider apps</a>
   </div>
-   <svg class="herosvg" viewBox="0 0 560 410" overflow="visible" role="img" aria-label="Diagram: custom virtual services running 24/7 at the centre, connected to payment integration, cloud services, APIs, dashboards, ERP systems, and AI and automation">
+<div class="hwrap">   <svg class="herosvg" viewBox="0 0 560 410" overflow="visible" role="group" aria-label="Diagram: custom virtual services running 24/7 at the centre, connected to payment integration, cloud services, APIs, dashboards, ERP systems, and AI and automation">
     <defs>
      <radialGradient id="hglow"><stop offset="0" stop-opacity=".35" style="stop-color:var(--l)"/><stop offset="1" stop-opacity="0" style="stop-color:var(--l)"/></radialGradient>
      <linearGradient id="hcore" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--k1)"/><stop offset="1" style="stop-color:var(--k2)"/></linearGradient>
@@ -249,6 +262,9 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top
      @keyframes hflow{to{stroke-dashoffset:-24}}
      @keyframes hpulse{0%{transform:scale(1);stroke-opacity:.7}100%{transform:scale(1.55);stroke-opacity:0}}
      @keyframes hblink{50%{opacity:.25}}
+     .hk{cursor:pointer;outline:none}.hk rect,.hkc>circle{transition:stroke-opacity .2s,stroke-width .2s,filter .2s}
+     .hn.hk:hover rect,.hn.hk:focus-visible rect,.hn.hk.on rect{stroke-opacity:1;stroke-width:2.4}
+     .hkc:hover>circle,.hkc:focus-visible>circle,.hkc.on>circle{stroke:var(--l);stroke-width:3}
      @media (prefers-reduced-motion:reduce){.hl,.hr,.hlive{animation:none}}
     </style>
     <rect width="560" height="410" fill="url(#hgrid)" mask="url(#hmask)"/>
@@ -256,6 +272,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top
     <path id="hp0" d="M280 205Q262 130 280 55" class="hl"/><path id="hp1" d="M280 205Q382 168 449 130" class="hl"/><path id="hp2" d="M280 205Q346 242 449 280" class="hl"/><path id="hp3" d="M280 205Q298 280 280 355" class="hl"/><path id="hp4" d="M280 205Q178 242 111 280" class="hl"/><path id="hp5" d="M280 205Q214 168 111 130" class="hl"/>
     <circle r="3.5" class="hd"><animateMotion dur="2.60s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#hp0"/></animateMotion></circle><circle r="3.5" class="hd"><animateMotion dur="2.95s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#hp1"/></animateMotion></circle><circle r="3.5" class="hd"><animateMotion dur="3.30s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#hp2"/></animateMotion></circle><circle r="3.5" class="hd"><animateMotion dur="3.65s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#hp3"/></animateMotion></circle><circle r="3.5" class="hd"><animateMotion dur="4.00s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#hp4"/></animateMotion></circle><circle r="3.5" class="hd"><animateMotion dur="4.35s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#hp5"/></animateMotion></circle>
     <circle class="hr" cx="280" cy="205" r="74" stroke-width="2"/><circle class="hr hr2" cx="280" cy="205" r="74" stroke-width="2"/>
+    <g class="hk hkc" data-k="core" tabindex="0" role="button" aria-label="Custom virtual services, 24/7: what it is and an example">
     <circle cx="280" cy="205" r="74" fill="url(#hcore)" filter="url(#hsh)"/>
     <g font-family=""Plus Jakarta Sans",sans-serif" text-anchor="middle" style="fill:var(--d)">
      <text x="280" y="191" font-size="13" font-weight="600">Custom virtual</text>
@@ -263,9 +280,10 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top
      <circle class="hlive" cx="255" cy="229" r="4.5" fill="#1f9d55"/>
      <text x="286" y="234" font-family="'Bricolage Grotesque',sans-serif" font-size="17" font-weight="700">24/7</text>
     </g>
-    <g class="hn" transform="translate(174 32)"><rect width="212" height="46" rx="23"/><circle cx="23" cy="23" r="15" class="hic"/><g transform="translate(23 23)" class="hig"><rect x="-8" y="-6" width="16" height="12" rx="2"/><path d="M-8 -2h16"/></g><text x="46" y="28.5">Payment integration</text></g><g class="hn" transform="translate(362 107)"><rect width="173" height="46" rx="23"/><circle cx="23" cy="23" r="15" class="hic"/><g transform="translate(23 23)" class="hig"><path d="M-7 5h12a4 4 0 0 0 0-8 6 6 0 0 0-11-1 4 4 0 0 0-1 9z"/></g><text x="46" y="28.5">Cloud services</text></g><g class="hn" transform="translate(374 257)"><rect width="150" height="46" rx="23"/><circle cx="23" cy="23" r="15" class="hic"/><g transform="translate(23 23)" class="hig"><path d="M-3 -7c-3 0-3 2-3 4s-1 3-3 3c2 0 3 1 3 3s0 4 3 4M3 -7c3 0 3 2 3 4s1 3 3 3c-2 0-3 1-3 3s0 4-3 4"/></g><text x="46" y="28.5">APIs</text></g><g class="hn" transform="translate(205 332)"><rect width="150" height="46" rx="23"/><circle cx="23" cy="23" r="15" class="hic"/><g transform="translate(23 23)" class="hig"><path d="M-8 7h16"/><path d="M-6 4v-4M-1 4v-9M4 4v-6"/></g><text x="46" y="28.5">Dashboards</text></g><g class="hn" transform="translate(36 257)"><rect width="150" height="46" rx="23"/><circle cx="23" cy="23" r="15" class="hic"/><g transform="translate(23 23)" class="hig"><rect x="-8" y="-8" width="7" height="7" rx="1.5"/><rect x="1" y="-8" width="7" height="7" rx="1.5"/><rect x="-8" y="1" width="7" height="7" rx="1.5"/><rect x="1" y="1" width="7" height="7" rx="1.5"/></g><text x="46" y="28.5">ERP systems</text></g><g class="hn" transform="translate(13 107)"><rect width="196" height="46" rx="23"/><circle cx="23" cy="23" r="15" class="hic"/><g transform="translate(23 23)" class="hig"><path d="M0 -8l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g><text x="46" y="28.5">AI and automation</text></g>
+    </g>
+    <g class="hn hk" data-k="pay" tabindex="0" role="button" aria-label="Payment integration: what it is and an example" transform="translate(174 32)"><rect width="212" height="46" rx="23"/><circle cx="23" cy="23" r="15" class="hic"/><g transform="translate(23 23)" class="hig"><rect x="-8" y="-6" width="16" height="12" rx="2"/><path d="M-8 -2h16"/></g><text x="46" y="28.5">Payment integration</text></g><g class="hn hk" data-k="cloud" tabindex="0" role="button" aria-label="Cloud services: what it is and an example" transform="translate(362 107)"><rect width="173" height="46" rx="23"/><circle cx="23" cy="23" r="15" class="hic"/><g transform="translate(23 23)" class="hig"><path d="M-7 5h12a4 4 0 0 0 0-8 6 6 0 0 0-11-1 4 4 0 0 0-1 9z"/></g><text x="46" y="28.5">Cloud services</text></g><g class="hn hk" data-k="api" tabindex="0" role="button" aria-label="APIs: what it is and an example" transform="translate(374 257)"><rect width="150" height="46" rx="23"/><circle cx="23" cy="23" r="15" class="hic"/><g transform="translate(23 23)" class="hig"><path d="M-3 -7c-3 0-3 2-3 4s-1 3-3 3c2 0 3 1 3 3s0 4 3 4M3 -7c3 0 3 2 3 4s1 3 3 3c-2 0-3 1-3 3s0 4-3 4"/></g><text x="46" y="28.5">APIs</text></g><g class="hn hk" data-k="dash" tabindex="0" role="button" aria-label="Dashboards: what it is and an example" transform="translate(205 332)"><rect width="150" height="46" rx="23"/><circle cx="23" cy="23" r="15" class="hic"/><g transform="translate(23 23)" class="hig"><path d="M-8 7h16"/><path d="M-6 4v-4M-1 4v-9M4 4v-6"/></g><text x="46" y="28.5">Dashboards</text></g><g class="hn hk" data-k="erp" tabindex="0" role="button" aria-label="ERP systems: what it is and an example" transform="translate(36 257)"><rect width="150" height="46" rx="23"/><circle cx="23" cy="23" r="15" class="hic"/><g transform="translate(23 23)" class="hig"><rect x="-8" y="-8" width="7" height="7" rx="1.5"/><rect x="1" y="-8" width="7" height="7" rx="1.5"/><rect x="-8" y="1" width="7" height="7" rx="1.5"/><rect x="1" y="1" width="7" height="7" rx="1.5"/></g><text x="46" y="28.5">ERP systems</text></g><g class="hn hk" data-k="ai" tabindex="0" role="button" aria-label="AI and automation: what it is and an example" transform="translate(13 107)"><rect width="196" height="46" rx="23"/><circle cx="23" cy="23" r="15" class="hic"/><g transform="translate(23 23)" class="hig"><path d="M0 -8l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g><text x="46" y="28.5">AI and automation</text></g>
    </svg>
-   <script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector('.herosvg').pauseAnimations()</script>
+   <script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector('.herosvg').pauseAnimations()</script><div class="hpop" role="dialog" aria-live="polite"></div><p class="hhint">Tap a service to see what it does</p></div>
  </div>
  <div class="figs"><div><b>24/7</b><span>systems running in production</span></div><div><b>1</b><span>ERP in daily business use</span></div><div><b>Live</b><span>platform with paying customers</span></div><div><b>Auto</b><span>mobile money payments matched</span></div></div>
 </div></header>
@@ -386,6 +404,34 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top
   location.href=b.dataset.via==='wa'?'https://wa.me/256789442144?text='+encodeURIComponent(text):'mailto:flexflakes@gmail.com?subject='+encodeURIComponent('Call booking: '+d.value+' '+t.value)+'&body='+encodeURIComponent(text);
  });
 }
+</script><script>
+(()=>{const D={
+core:{t:"Custom virtual services, 24/7",w:"Software built for your business that runs on a server around the clock, so work keeps moving while you sleep.",i:"Finance",u:"A trading platform runs automated bots day and night and publishes every result as it happens.",h:"#work"},
+pay:{t:"Payment integration",w:"Mobile money and card payments go straight into your system: matched to the right customer, with receipts and records updated automatically.",i:"Lease and transport",u:"A motorbike lease company collects daily mobile money from riders; each payment lands on the right account and an SMS receipt goes out.",h:"#orchid"},
+cloud:{t:"Cloud services",w:"Your systems hosted on secure cloud servers, backed up, monitored and kept running 24/7, with no machine in your office to look after.",i:"Retail",u:"An online shop's website and stock system stay up through busy sales days, with daily backups if anything goes wrong.",h:"#work"},
+api:{t:"APIs",w:"Connections that let your apps talk to each other, so information moves on its own instead of being typed in twice.",i:"Education",u:"A school links fee payments to student records, and parents get an SMS the moment a payment is received.",h:"#orchid"},
+dash:{t:"Dashboards",w:"Your key numbers on one live screen: sales, cash, stock and performance, updated as they happen.",i:"Distribution",u:"A distributor sees each region's sales today and which agents are behind target, without waiting for end-of-month reports.",h:"#demos"},
+erp:{t:"ERP systems",w:"One system for customers, stock, payments, staff and reports, in place of scattered spreadsheets and notebooks.",i:"Lease and transport",u:"A lease business tracks its bikes, riders, agents and daily payments in one place, with an app for each role.",h:"#demos"},
+ai:{t:"AI and automation",w:"Software that takes over the repeated work: replies, reminders, follow-ups, reports and data entry.",i:"Healthcare",u:"A clinic's WhatsApp assistant answers common questions and books appointments after hours, and staff see the bookings in the morning.",h:"#services"}};
+const w=document.querySelector('.hwrap');if(!w)return;const pop=w.querySelector('.hpop'),hover=matchMedia('(hover:hover) and (pointer:fine)').matches;
+let cur=null,pinned=false,tm=0;
+function hide(){pop.classList.remove('show');if(cur)cur.classList.remove('on');cur=null;pinned=false}
+function show(el,pin){clearTimeout(tm);const d=D[el.dataset.k];if(!d)return;if(cur&&cur!==el)cur.classList.remove('on');cur=el;pinned=pin||pinned;el.classList.add('on');
+ pop.innerHTML='<button class="x" aria-label="Close">×</button><b>'+d.t+'</b><p>'+d.w+'</p><div class="uc"><span>Example · '+d.i+'</span>'+d.u+'</div>'+(d.h?'<a href="'+d.h+'">See example →</a>':'');
+ const W=w.getBoundingClientRect(),r=el.getBoundingClientRect(),pw=Math.min(300,W.width-8);pop.style.width=pw+'px';
+ let x=r.left+r.width/2-W.left-pw/2;x=Math.max(4,Math.min(W.width-pw-4,x));const ph=pop.offsetHeight,below=(r.top+r.height/2-W.top)<W.height*.45;
+ let y=below?r.bottom-W.top+10:r.top-W.top-ph-10;if(y<-W.top+8&&!below)y=r.bottom-W.top+10;
+ pop.style.left=x+'px';pop.style.top=y+'px';pop.style.setProperty('--ox',(r.left+r.width/2-W.left-x)+'px');pop.style.setProperty('--oy',below?'0':'100%');
+ pop.classList.remove('show');void pop.offsetWidth;pop.classList.add('show');
+ const q=pop.getBoundingClientRect();if(q.bottom>innerHeight-8||q.top<64)setTimeout(()=>pop.scrollIntoView({block:'center',behavior:'smooth'}),60)}
+w.querySelectorAll('.hk').forEach(el=>{
+ el.addEventListener('click',e=>{e.stopPropagation();(cur===el&&pinned)?hide():show(el,true)});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(el,true)}});
+ if(hover){el.addEventListener('mouseenter',()=>{if(!pinned)show(el,false)});el.addEventListener('mouseleave',()=>{if(!pinned)tm=setTimeout(hide,350)})}});
+pop.addEventListener('mouseenter',()=>clearTimeout(tm));pop.addEventListener('mouseleave',()=>{if(!pinned)tm=setTimeout(hide,350)});
+pop.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.x'))hide();else if(e.target.closest('a'))setTimeout(hide,50)});
+document.addEventListener('click',hide);document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});addEventListener('resize',hide);
+})();
 </script>
 </body>
 </html>

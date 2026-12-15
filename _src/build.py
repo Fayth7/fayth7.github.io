@@ -232,6 +232,19 @@ footer a{display:block;color:var(--onm);text-decoration:none;margin:6px 0}footer
 footer .brand{margin-bottom:12px}
 footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:20px;font-size:13.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media(max-width:760px){footer .g{grid-template-columns:repeat(2,minmax(0,1fr))}footer .g>div:first-child{grid-column:1/-1}}
+/* hero diagram pop-ups */
+.hwrap{position:relative}
+.hhint{margin:6px 0 0;text-align:center;font-size:13px;color:var(--onm);opacity:.85}
+.hpop{position:absolute;z-index:20;width:300px;background:#fff;color:#1d2420;border-radius:18px;padding:18px 18px 16px;box-shadow:0 18px 50px rgba(0,0,0,.35);
+ opacity:0;transform:translateY(8px) scale(.94);transform-origin:var(--ox,50%) var(--oy,0);transition:opacity .22s ease,transform .25s cubic-bezier(.2,.9,.3,1.25);pointer-events:none}
+.hpop.show{opacity:1;transform:none;pointer-events:auto}
+.hpop b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;color:var(--d);margin:0 26px 6px 0}
+.hpop p{margin:0 0 12px;font-size:14px;line-height:1.5;color:#3c4741}
+.hpop .uc{background:color-mix(in srgb,var(--l) 30%,#fff);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;color:#26302b}
+.hpop .uc span{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--d);margin-bottom:3px}
+.hpop a{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:700;font-size:14px;color:#fff;background:var(--d);padding:9px 14px;border-radius:999px;text-decoration:none}
+.hpop a:hover{background:var(--p)}
+.hpop .x{position:absolute;top:10px;right:10px;width:28px;height:28px;border:0;border-radius:50%;background:#eef1ee;color:#33403a;font-size:17px;line-height:1;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.mq .tr{flex-wrap:wrap;width:auto}}
 """
 
@@ -327,6 +340,36 @@ def services_section():
 </div></section>
 '''
 
+HERO_POP = """<script>
+(()=>{const D={
+core:{t:"Custom virtual services, 24/7",w:"Software built for your business that runs on a server around the clock, so work keeps moving while you sleep.",i:"Finance",u:"A trading platform runs automated bots day and night and publishes every result as it happens.",h:"#work"},
+pay:{t:"Payment integration",w:"Mobile money and card payments go straight into your system: matched to the right customer, with receipts and records updated automatically.",i:"Lease and transport",u:"A motorbike lease company collects daily mobile money from riders; each payment lands on the right account and an SMS receipt goes out.",h:"#orchid"},
+cloud:{t:"Cloud services",w:"Your systems hosted on secure cloud servers, backed up, monitored and kept running 24/7, with no machine in your office to look after.",i:"Retail",u:"An online shop's website and stock system stay up through busy sales days, with daily backups if anything goes wrong.",h:"#work"},
+api:{t:"APIs",w:"Connections that let your apps talk to each other, so information moves on its own instead of being typed in twice.",i:"Education",u:"A school links fee payments to student records, and parents get an SMS the moment a payment is received.",h:"#orchid"},
+dash:{t:"Dashboards",w:"Your key numbers on one live screen: sales, cash, stock and performance, updated as they happen.",i:"Distribution",u:"A distributor sees each region's sales today and which agents are behind target, without waiting for end-of-month reports.",h:"#demos"},
+erp:{t:"ERP systems",w:"One system for customers, stock, payments, staff and reports, in place of scattered spreadsheets and notebooks.",i:"Lease and transport",u:"A lease business tracks its bikes, riders, agents and daily payments in one place, with an app for each role.",h:"#demos"},
+ai:{t:"AI and automation",w:"Software that takes over the repeated work: replies, reminders, follow-ups, reports and data entry.",i:"Healthcare",u:"A clinic's WhatsApp assistant answers common questions and books appointments after hours, and staff see the bookings in the morning.",h:"#services"}};
+const w=document.querySelector('.hwrap');if(!w)return;const pop=w.querySelector('.hpop'),hover=matchMedia('(hover:hover) and (pointer:fine)').matches;
+let cur=null,pinned=false,tm=0;
+function hide(){pop.classList.remove('show');if(cur)cur.classList.remove('on');cur=null;pinned=false}
+function show(el,pin){clearTimeout(tm);const d=D[el.dataset.k];if(!d)return;if(cur&&cur!==el)cur.classList.remove('on');cur=el;pinned=pin||pinned;el.classList.add('on');
+ pop.innerHTML='<button class="x" aria-label="Close">×</button><b>'+d.t+'</b><p>'+d.w+'</p><div class="uc"><span>Example · '+d.i+'</span>'+d.u+'</div>'+(d.h?'<a href="'+d.h+'">See example →</a>':'');
+ const W=w.getBoundingClientRect(),r=el.getBoundingClientRect(),pw=Math.min(300,W.width-8);pop.style.width=pw+'px';
+ let x=r.left+r.width/2-W.left-pw/2;x=Math.max(4,Math.min(W.width-pw-4,x));const ph=pop.offsetHeight,below=(r.top+r.height/2-W.top)<W.height*.45;
+ let y=below?r.bottom-W.top+10:r.top-W.top-ph-10;if(y<-W.top+8&&!below)y=r.bottom-W.top+10;
+ pop.style.left=x+'px';pop.style.top=y+'px';pop.style.setProperty('--ox',(r.left+r.width/2-W.left-x)+'px');pop.style.setProperty('--oy',below?'0':'100%');
+ pop.classList.remove('show');void pop.offsetWidth;pop.classList.add('show');
+ const q=pop.getBoundingClientRect();if(q.bottom>innerHeight-8||q.top<64)setTimeout(()=>pop.scrollIntoView({block:'center',behavior:'smooth'}),60)}
+w.querySelectorAll('.hk').forEach(el=>{
+ el.addEventListener('click',e=>{e.stopPropagation();(cur===el&&pinned)?hide():show(el,true)});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(el,true)}});
+ if(hover){el.addEventListener('mouseenter',()=>{if(!pinned)show(el,false)});el.addEventListener('mouseleave',()=>{if(!pinned)tm=setTimeout(hide,350)})}});
+pop.addEventListener('mouseenter',()=>clearTimeout(tm));pop.addEventListener('mouseleave',()=>{if(!pinned)tm=setTimeout(hide,350)});
+pop.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.x'))hide();else if(e.target.closest('a'))setTimeout(hide,50)});
+document.addEventListener('click',hide);document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});addEventListener('resize',hide);
+})();
+</script>"""
+
 BOOK_JS = """<script>
 {
  const d=document.getElementById('bday'),t=document.getElementById('btime'),now=new Date();
@@ -417,7 +460,7 @@ def index():
    <div class="hb"><a class="btn b2" href="#services">See services</a><a class="btn b3" href="#book">Book a call</a></div>
    <a class="tryd" href="#demos"><i></i>Try the live ERP demos: dashboards, agent and rider apps</a>
   </div>
-{hero_svg}
+<div class="hwrap">{hero_svg}<div class="hpop" role="dialog" aria-live="polite"></div><p class="hhint">Tap a service to see what it does</p></div>
  </div>
  <div class="figs">{"".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in figs)}</div>
 </div></header>
@@ -468,7 +511,7 @@ def index():
  <div>{faq}</div>
 </div></section>
 
-{book_section()}{footer()}{BOOK_JS}
+{book_section()}{footer()}{BOOK_JS}{HERO_POP}
 </body>
 </html>
 '''
