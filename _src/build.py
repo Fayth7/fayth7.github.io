@@ -271,7 +271,7 @@ def nav(base=""):
     links = [("Work", "#work"), ("Services", "#services"), ("Process", "#process"), ("FAQ", "#faq")]
     lk = "".join(f'<a href="{base}{h}">{t}</a>' for t, h in links)
     return f'''<nav class="top"><div class="w">
- <a class="brand" href="{base or '#'}"><i><b></b></i>Faith Ampwera<small>· software engineer &amp; automation specialist</small></a>
+ <a class="brand" href="{base or '#'}"><i><b></b></i>Faith Ampwera<small>· automation engineer</small></a>
  <div class="lk">{lk}</div>
  <a class="btn b1" href="{base}#book">Book a call</a>
 </div></nav>
