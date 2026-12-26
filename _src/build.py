@@ -447,6 +447,16 @@ def index():
           ("A portal for everyone", "Installable rider portal, field-agent portal, admin dashboard and an owners' financial dashboard."),
           ("Payments from every route", "Live mobile money callbacks, gateway statement imports and cash, under one rule set."),
           ("A full audit trail", "Every SMS, reminder and payment match is logged and traceable.")]
+    bd = [("Every exchange in one view", "Equity, wallet and open profit across Binance, Bybit and OKX accounts, refreshed every minute."),
+          ("Today's profit at a glance", "Closed trades and profit for each exchange today, served from a cache so it opens instantly."),
+          ("Control every bot", "Start, stop, read the latest logs and change settings for each bot from its own card."),
+          ("Analytics and a profit calendar", "Daily results, best and worst pairs, a month-by-month calendar and AI-written insights."),
+          ("Capital tracking", "Deposits, withdrawals and partner money set against live equity: the real gain if you closed today."),
+          ("Alerts that ask first", "Drawdown alerts propose what to do and wait for a yes before anything changes.")]
+    bflow = [("chart", "Bots trade", "On Binance, Bybit and OKX, around the clock"), ("arrow", "Data pulled in", "Balances, positions and trades read through each exchange's API"),
+             ("check", "Combined", "Every account totalled, fees and funding included"), ("dash", "One screen", "Equity, today's profit and each bot's chart"),
+             ("rocket", "You act", "Start, stop or adjust a bot in one click")]
+    bflowh = "".join(f'<div class="st">{ic(k)}<div><b>{e(t)}</b><span>{e(d)}</span></div></div>' for k, t, d in bflow)
     F = lambda L: "".join(f'<div><span class="ck">{ic("check","x")[16:-7]}</span><div><b>{e(t)}</b><p>{e(d)}</p></div></div>' for t, d in L)
     flow = [("money", "Rider pays", "Mobile money from any phone"), ("arrow", "Payment arrives", "The gateway calls the ERP instantly"),
             ("check", "Matched", "Rider found by phone number, active lease picked"), ("dash", "Balance updated", "Duplicates blocked, lease and portfolio recalculated"),
@@ -498,7 +508,21 @@ def index():
  </div>
  <div class="feats f3">{F(hy)}</div>
  <div class="tags"><span>Python</span><span>FastAPI</span><span>asyncio</span><span>React</span><span>Exchange APIs</span><span>Docker</span><span>nginx</span><span>pytest</span></div>
- <div class="demos dk" id="bots-demo">
+ </div>
+ <div class="orc deep" id="botsdash" style="margin-top:clamp(56px,7vw,96px)">
+ <div class="case" style="margin-top:0">
+  <div>
+   <div class="over">Case study · Dashboard</div>
+   <h3 style="font-size:clamp(28px,3.4vw,40px)">Bot control dashboard: every exchange, one screen</h3>
+   <p class="lead">Trading bots run on several exchanges at once, and each exchange has its own app. This private dashboard pulls every account and every bot into one place, so the owner sees what the money is doing and can act on any bot without signing in to each exchange. A FastAPI and React app in daily use.</p>
+   <div class="feats">{F(bd)}</div>
+  </div>
+  <div class="flowv">{bflowh}
+   <div class="sms">Today: +$8.65 from 15 closed trades. 6 of 9 bots running. Equity $3,808 across 3 exchanges.<small>Example daily summary</small></div>
+  </div>
+ </div>
+ <div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>Recharts</span><span>ccxt</span><span>Exchange APIs</span><span>Docker</span><span>nginx</span><span>JWT sign-in</span></div>
+ <div class="demos" id="bots-demo">
   <div class="hd2"><div><span class="livep"><i></i>Live demo</span><h4>Try the bot control dashboard</h4></div><p>The private dashboard behind the bots, running on made-up data: accounts, today's results, every bot with start, stop and logs, analytics, capital and event bots.</p></div>
   <div class="dg">
    <a class="dm hot" href="https://fayth7.github.io/bots-demo/" target="_blank" rel="noopener"><div class="shot"><span class="lv"><i></i>Live demo</span><div class="lap"><div class="bar"><i></i><i></i><i></i><span>fayth7.github.io/bots-demo</span></div><img src="shots/demo-bots.webp" alt="Trading bots dashboard with account equity, today's profit by exchange and each bot's results" loading="lazy" width="1200" height="750"></div></div>
