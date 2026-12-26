@@ -35,6 +35,31 @@ def ic(k, cls="ic"):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[k]}</svg></span>')
 
 CSS = r"""
+.hstat{margin-top:34px;border-radius:24px;padding:22px 26px;background:linear-gradient(135deg,var(--d),var(--p));color:#fff}
+.hsh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
+.hsh small{color:var(--onm);font-size:13px}
+.hsg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.hsg div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 18px}
+.hsg b{display:block;font:700 clamp(30px,3.4vw,42px)/1 "Bricolage Grotesque",sans-serif;color:#d7f5ea}
+.hsg span{display:block;margin-top:8px;color:var(--onm);font-size:14px}
+.hflow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px;position:relative}
+.hflow:before{content:"";position:absolute;top:27px;left:8%;right:8%;border-top:2px dashed var(--line)}
+.hst{position:relative;display:flex;flex-direction:column;gap:6px}
+.hst .ic{width:54px;height:54px;border-radius:50%;background:var(--card);border:2px solid var(--line);color:var(--c);box-shadow:0 0 0 7px var(--soft)}
+.hst b{margin-top:10px;font-size:16.5px}
+.hst span{color:var(--mut);font-size:14px;line-height:1.45}
+@media (max-width:900px){.hsg{grid-template-columns:repeat(2,minmax(0,1fr))}.hflow{grid-template-columns:minmax(0,1fr)}.hflow:before{display:none}.hst{display:grid;grid-template-columns:54px 1fr;column-gap:14px}.hst .ic{grid-row:span 2}.hst b{margin-top:4px}}
+.plink+.plink{margin-top:6px}
+.steps.go:before{transform-origin:left;transform:scaleX(0);transition:transform 1.6s ease}
+.steps.go.on:before{transform:scaleX(1)}
+.steps.go>div{opacity:.35;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.steps.go.on>div{opacity:1;transform:none}
+.steps.go.on>div:nth-child(2){transition-delay:.4s}.steps.go.on>div:nth-child(3){transition-delay:.8s}.steps.go.on>div:nth-child(4){transition-delay:1.2s}
+.steps.go>div .ic{transition:background .4s,color .4s,border-color .4s}
+.steps.go.on>div .ic{background:var(--c);color:#fff;border-color:var(--c)}
+.steps.go.on>div:nth-child(2) .ic{transition-delay:.4s}.steps.go.on>div:nth-child(3) .ic{transition-delay:.8s}.steps.go.on>div:nth-child(4) .ic{transition-delay:1.2s}
+@media (prefers-reduced-motion:reduce){.steps.go:before,.steps.go>div,.steps.go>div .ic{transition:none}}
+
 :root{color-scheme:light dark;
  --d:#00463c;--d2:#03382f;--p:#0f5a4e;--p2:#11695b;--p3:#0a4a40;--l:#e6f5c8;--c:#ff6f59;--ci:#2a0d07;--k1:#f4fbe6;--k2:#c9e89a;--onm:#cfe5dd;
  --bg:light-dark(#ffffff,#0b1512);--soft:light-dark(#f3f7f4,#111d19);--card:light-dark(#ffffff,#15231f);--ink:light-dark(#10201c,#e8f0ec);--mut:light-dark(#4a5c57,#9fb3ad);--line:light-dark(#dfe7e3,#22332e)}
@@ -305,10 +330,10 @@ def footer(base=""):
  <div class="g">
   <div><a class="brand" href="{base or '#'}"><i><b></b></i>Faith Ampwera</a><p style="margin:0;max-width:26em">Freelance developer in Kampala building business automation, payment systems, ERP, dashboards and the servers they run on.</p></div>
   <div><h4>Services</h4><a href="{base}#services">Business automation</a><a href="{base}#services">Websites and chatbots</a><a href="{base}#services">Dashboards</a><a href="more.html">Get your business online</a></div>
-  <div><h4>Work</h4><a href="{base}#orchid">Red Orchid ERP</a><a href="{base}#demos">Live ERP demos</a><a href="{base}#work">Hytyde</a><a href="{base}#process">How I work</a></div>
+  <div><h4>Work</h4><a href="{base}#orchid">Red Orchid ERP</a><a href="{base}#demos">Live ERP demos</a><a href="{base}#work">Hytyde</a><a href="{base}#bots-demo">Bot dashboard demo</a><a href="{base}#process">How I work</a></div>
   <div><h4>Contact</h4><a href="mailto:{MAIL}">{MAIL}</a><a href="{WA}Hello" target="_blank" rel="noopener">WhatsApp <span style="white-space:nowrap">+256 789 442144</span></a><a href="{base}#book">Book a call</a></div>
  </div>
- <div class="cp"><span>© 2026 Faith Ampwera</span><span>Live work: hytyde.io · Red Orchid demos</span></div>
+ <div class="cp"><span>© 2026 Faith Ampwera</span><span>Live work: hytyde.io · Red Orchid demos · bot dashboard demo</span></div>
 </div></footer>
 '''
 
@@ -319,7 +344,8 @@ def price(usd=None, ugx=None, tail=""):
 
 def card(k, t, d, pts, pr):
     li = "".join(f"<li>{e(x)}</li>" for x in pts)
-    demo = '<a class="plink" href="#demos">See a live dashboard demo →</a>' if t == "Dashboards" else ""
+    demo = {"Dashboards": '<a class="plink" href="#demos">Red Orchid dashboard demos →</a><a class="plink" href="#bots-demo">Bot control dashboard demo →</a>',
+            "Custom crypto trading bot": '<a class="plink" href="#bots-demo">Try the bot control dashboard demo →</a>'}.get(t, "")
     return f'<div class="sv">{ic(k)}<h3>{e(t)}</h3><p>{e(d)}</p>{"<ul>"+li+"</ul>" if pts else ""}{demo}{pr}</div>'
 
 SERV = [
@@ -450,9 +476,28 @@ DEMOS_HTML = """ <div class="demos" id="demos">
  </div>
 """
 
+LIVE_JS = r"""<script>
+(()=>{const io=window.IntersectionObserver;const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const count=(el)=>{const n=+el.dataset.n;if(rm||!n){el.textContent=n.toLocaleString("en");return}const t0=performance.now(),d=1200;
+ const f=(t)=>{const k=Math.min(1,(t-t0)/d),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString("en");if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const watch=(el,fn)=>{if(!io){fn(el);return}const o=new io(es=>es.forEach(e=>{if(e.isIntersecting){fn(e.target);o.unobserve(e.target)}}),{threshold:.35});o.observe(el)};
+document.querySelectorAll("b[data-n]").forEach(el=>watch(el,count));
+document.querySelectorAll(".steps.go").forEach(el=>watch(el,x=>x.classList.add("on")));
+fetch("https://hytyde.io/api/sections/futures").then(r=>r.ok?r.json():Promise.reject()).then(d=>{const b=d.bots||[];if(!b.length)return;
+ const set=(id,v)=>{const el=document.getElementById(id);if(el&&v>0){el.dataset.n=v;el.textContent=v.toLocaleString("en")}};
+ set("hy-run",b.filter(x=>x.running).length);set("hy-live",b.filter(x=>x.results==="live").length);
+ set("hy-closes",(d.summary&&d.summary.closes)||0);set("hy-days",Math.floor(Math.max(...b.map(x=>x.days_running||0))));
+ const a=document.getElementById("hyasof");if(a)a.textContent="Updated just now"}).catch(()=>{});
+})();
+</script>"""
+
+def fig(a, b):
+    n = f' data-n="{a}"' if a.isdigit() else ""
+    return f"<div><b{n}>{a}</b><span>{b}</span></div>"
+
 def index():
     hero_svg = open(os.path.join(H, "hero.svg.html")).read()
-    figs = [("24/7", "systems running in production"), ("1", "ERP in daily business use"), ("Live", "platform with paying customers"), ("Auto", "mobile money payments matched")]
+    figs = [("24/7", "systems running in production"), ("5", "live demos you can try"), ("3", "crypto exchanges connected"), ("Live", "platform with paying customers")]
     stack = "".join(f"<span>{e(x)}</span>" for x in STACK)
     hy = [("Customer bots", "Each customer runs their own bot copy with trade-only, encrypted keys and settings within safe limits."),
           ("Honest results", "Every bot's daily results are public, losses included, read straight from the exchange every minute."),
@@ -475,6 +520,10 @@ def index():
     bflow = [("chart", "Bots trade", "On Binance, Bybit and OKX, around the clock"), ("arrow", "Data pulled in", "Balances, positions and trades read through each exchange's API"),
              ("check", "Combined", "Every account totalled, fees and funding included"), ("dash", "One screen", "Equity, today's profit and each bot's chart"),
              ("rocket", "You act", "Start, stop or adjust a bot in one click")]
+    hflow = [("talk", "Pick a bot", "Every bot's full record is public before you choose"), ("code", "Connect an exchange", "A trade-only key, withdrawals off, encrypted"),
+             ("chart", "It trades 24/7", "Your own bot copy on your own account"), ("eye", "Results published", "Read from the exchange every minute, losses included"),
+             ("post", "Posts go out", "X, Telegram and Binance Square, automatically")]
+    hflowh = "".join(f'<div class="hst">{ic(k)}<b>{e(t)}</b><span>{e(d)}</span></div>' for k, t, d in hflow)
     bflowh = "".join(f'<div class="st">{ic(k)}<div><b>{e(t)}</b><span>{e(d)}</span></div></div>' for k, t, d in bflow)
     F = lambda L: "".join(f'<div><span class="ck">{ic("check","x")[16:-7]}</span><div><b>{e(t)}</b><p>{e(d)}</p></div></div>' for t, d in L)
     flow = [("money", "Rider pays", "Mobile money from any phone"), ("arrow", "Payment arrives", "The gateway calls the ERP instantly"),
@@ -491,11 +540,11 @@ def index():
    <h1>I build automation that runs real businesses.</h1>
    <p class="sub">I am an East Africa-based female software developer specializing in end-to-end development of practical technology solutions. I design, build, deploy, and maintain business automation systems, payment platforms, dashboards, websites, chatbots, and trading bots, as well as the servers and infrastructure that support them.</p>
    <div class="hb"><a class="btn b2" href="#services">See services</a><a class="btn b3" href="#book">Book a call</a></div>
-   <a class="tryd" href="#demos"><i></i>Try the live ERP demos: dashboards, agent and rider apps</a>
+   <a class="tryd" href="#demos"><i></i>Try the live demos: ERP dashboards, agent and rider apps, and the bot control dashboard</a>
   </div>
 <div class="hwrap">{hero_svg}<div class="hpop" role="dialog" aria-live="polite"></div><p class="hhint">Tap a service to see what it does</p></div>
  </div>
- <div class="figs">{"".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in figs)}</div>
+ <div class="figs">{"".join(fig(a, b) for a, b in figs)}</div>
 </div></header>
 <div class="mq" aria-label="Tools I work with"><div class="tr">{stack}{stack}</div></div>
 
@@ -525,6 +574,9 @@ def index():
    <a class="lnk" href="https://hytyde.io" target="_blank" rel="noopener">Visit hytyde.io {ic("arrow","x")[16:-7]}</a>
   </div>
  </div>
+ <div class="hstat" id="hystats"><div class="hsh"><span class="livep"><i></i>Live from hytyde.io</span><small id="hyasof">Figures as of 26 Dec 2026</small></div>
+  <div class="hsg"><div><b data-n="9" id="hy-run">9</b><span>bots running now</span></div><div><b data-n="4" id="hy-live">4</b><span>trading on live accounts</span></div><div><b data-n="949" id="hy-closes">949</b><span>trades closed</span></div><div><b data-n="125" id="hy-days">125</b><span>days the longest bot has run</span></div></div></div>
+ <div class="hflow">{hflowh}</div>
  <div class="feats f3">{F(hy)}</div>
  <div class="tags"><span>Python</span><span>FastAPI</span><span>asyncio</span><span>React</span><span>Exchange APIs</span><span>Docker</span><span>nginx</span><span>pytest</span></div>
  </div>
@@ -557,7 +609,7 @@ def index():
 <section class="band" id="process"><div class="w">
  <div class="over">How I work</div>
  <h2>From first call to running on its own</h2>
- <div class="steps">{steps}</div>
+ <div class="steps go">{steps}</div>
  <div class="why">{why}</div>
 </div></section>
 
@@ -566,7 +618,7 @@ def index():
  <div>{faq}</div>
 </div></section>
 
-{book_section()}{footer()}{BOOK_JS}{HERO_POP}
+{book_section()}{footer()}{BOOK_JS}{HERO_POP}{LIVE_JS}
 </body>
 </html>
 '''

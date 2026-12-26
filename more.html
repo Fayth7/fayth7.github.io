@@ -13,6 +13,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+.hstat{margin-top:34px;border-radius:24px;padding:22px 26px;background:linear-gradient(135deg,var(--d),var(--p));color:#fff}
+.hsh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
+.hsh small{color:var(--onm);font-size:13px}
+.hsg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.hsg div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 18px}
+.hsg b{display:block;font:700 clamp(30px,3.4vw,42px)/1 "Bricolage Grotesque",sans-serif;color:#d7f5ea}
+.hsg span{display:block;margin-top:8px;color:var(--onm);font-size:14px}
+.hflow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px;position:relative}
+.hflow:before{content:"";position:absolute;top:27px;left:8%;right:8%;border-top:2px dashed var(--line)}
+.hst{position:relative;display:flex;flex-direction:column;gap:6px}
+.hst .ic{width:54px;height:54px;border-radius:50%;background:var(--card);border:2px solid var(--line);color:var(--c);box-shadow:0 0 0 7px var(--soft)}
+.hst b{margin-top:10px;font-size:16.5px}
+.hst span{color:var(--mut);font-size:14px;line-height:1.45}
+@media (max-width:900px){.hsg{grid-template-columns:repeat(2,minmax(0,1fr))}.hflow{grid-template-columns:minmax(0,1fr)}.hflow:before{display:none}.hst{display:grid;grid-template-columns:54px 1fr;column-gap:14px}.hst .ic{grid-row:span 2}.hst b{margin-top:4px}}
+.plink+.plink{margin-top:6px}
+.steps.go:before{transform-origin:left;transform:scaleX(0);transition:transform 1.6s ease}
+.steps.go.on:before{transform:scaleX(1)}
+.steps.go>div{opacity:.35;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.steps.go.on>div{opacity:1;transform:none}
+.steps.go.on>div:nth-child(2){transition-delay:.4s}.steps.go.on>div:nth-child(3){transition-delay:.8s}.steps.go.on>div:nth-child(4){transition-delay:1.2s}
+.steps.go>div .ic{transition:background .4s,color .4s,border-color .4s}
+.steps.go.on>div .ic{background:var(--c);color:#fff;border-color:var(--c)}
+.steps.go.on>div:nth-child(2) .ic{transition-delay:.4s}.steps.go.on>div:nth-child(3) .ic{transition-delay:.8s}.steps.go.on>div:nth-child(4) .ic{transition-delay:1.2s}
+@media (prefers-reduced-motion:reduce){.steps.go:before,.steps.go>div,.steps.go>div .ic{transition:none}}
+
 :root{color-scheme:light dark;
  --d:#00463c;--d2:#03382f;--p:#0f5a4e;--p2:#11695b;--p3:#0a4a40;--l:#e6f5c8;--c:#ff6f59;--ci:#2a0d07;--k1:#f4fbe6;--k2:#c9e89a;--onm:#cfe5dd;
  --bg:light-dark(#ffffff,#0b1512);--soft:light-dark(#f3f7f4,#111d19);--card:light-dark(#ffffff,#15231f);--ink:light-dark(#10201c,#e8f0ec);--mut:light-dark(#4a5c57,#9fb3ad);--line:light-dark(#dfe7e3,#22332e)}
@@ -269,10 +294,10 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top
  <div class="g">
   <div><a class="brand" href="index.html"><i><b></b></i>Faith Ampwera</a><p style="margin:0;max-width:26em">Freelance developer in Kampala building business automation, payment systems, ERP, dashboards and the servers they run on.</p></div>
   <div><h4>Services</h4><a href="index.html#services">Business automation</a><a href="index.html#services">Websites and chatbots</a><a href="index.html#services">Dashboards</a><a href="more.html">Get your business online</a></div>
-  <div><h4>Work</h4><a href="index.html#orchid">Red Orchid ERP</a><a href="index.html#demos">Live ERP demos</a><a href="index.html#work">Hytyde</a><a href="index.html#process">How I work</a></div>
+  <div><h4>Work</h4><a href="index.html#orchid">Red Orchid ERP</a><a href="index.html#demos">Live ERP demos</a><a href="index.html#work">Hytyde</a><a href="index.html#bots-demo">Bot dashboard demo</a><a href="index.html#process">How I work</a></div>
   <div><h4>Contact</h4><a href="mailto:flexflakes@gmail.com">flexflakes@gmail.com</a><a href="https://wa.me/256789442144?text=Hello" target="_blank" rel="noopener">WhatsApp <span style="white-space:nowrap">+256 789 442144</span></a><a href="index.html#book">Book a call</a></div>
  </div>
- <div class="cp"><span>© 2026 Faith Ampwera</span><span>Live work: hytyde.io · Red Orchid demos</span></div>
+ <div class="cp"><span>© 2026 Faith Ampwera</span><span>Live work: hytyde.io · Red Orchid demos · bot dashboard demo</span></div>
 </div></footer>
 </body>
 </html>
