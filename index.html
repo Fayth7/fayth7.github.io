@@ -110,6 +110,25 @@ nav.top .btn{min-height:40px;padding:0 18px;font-size:15px}
 .demos.dk .dg{grid-template-columns:minmax(0,1fr)}
 .demos.dk .dm .shot{height:clamp(220px,30vw,380px)}
 .demos.dk .dm .lap{left:10%;right:10%}
+.ph3w{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-decoration:none;color:#fff;perspective:1400px;min-height:520px}
+.ph3{position:relative;width:232px;height:480px;transform-style:preserve-3d;animation:ph3spin 11s cubic-bezier(.45,.05,.35,1) infinite}
+.ph3w:hover .ph3{animation-play-state:paused}
+.ph3 .f{position:absolute;inset:0;border-radius:38px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.ph3 .fr{background:#0d1110;padding:9px;box-shadow:inset 0 0 0 2px #2b3a36,0 30px 60px -20px rgba(0,0,0,.7)}
+.ph3 .fr img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px;display:block}
+.ph3 .fr:before{content:"";position:absolute;top:17px;left:50%;width:62px;height:16px;margin-left:-31px;border-radius:10px;background:#0d1110;z-index:2}
+.ph3 .fr:after{content:"";position:absolute;inset:0;border-radius:38px;background:linear-gradient(115deg,rgba(255,255,255,.18),transparent 38%,transparent 62%,rgba(255,255,255,.07));pointer-events:none}
+.ph3 .bk{transform:rotateY(180deg);background:linear-gradient(150deg,#1d6b5c,#062e27);box-shadow:inset 0 0 0 2px #2b3a36;display:flex;align-items:center;justify-content:center}
+.ph3 .bk i{position:absolute;top:22px;left:22px;width:64px;height:64px;border-radius:18px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+.ph3 .bk b{font:700 22px "Bricolage Grotesque",sans-serif;color:#d7f5ea;letter-spacing:.01em}
+.ph3 .ed{position:absolute;top:10px;bottom:10px;left:50%;width:12px;margin-left:-6px;background:linear-gradient(#24332f,#101816);transform:rotateY(90deg) translateZ(116px);border-radius:6px}
+.ph3 .ed.r{transform:rotateY(-90deg) translateZ(116px)}
+.ph3sh{width:180px;height:18px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),transparent 70%);animation:ph3sh 11s cubic-bezier(.45,.05,.35,1) infinite}
+.ph3w small{color:var(--onm);font-size:14px;opacity:.9}
+@keyframes ph3spin{0%{transform:rotateY(-18deg) rotateX(6deg) translateY(0)}30%{transform:rotateY(18deg) rotateX(4deg) translateY(-10px)}55%{transform:rotateY(-18deg) rotateX(6deg) translateY(0)}75%{transform:rotateY(-18deg) rotateX(6deg) translateY(-6px)}100%{transform:rotateY(342deg) rotateX(6deg) translateY(0)}}
+@keyframes ph3sh{0%,55%,100%{transform:scaleX(1);opacity:.9}30%,75%{transform:scaleX(.85);opacity:.6}}
+@media (prefers-reduced-motion:reduce){.ph3,.ph3sh{animation:none}.ph3{transform:rotateY(-12deg)}}
+@media (max-width:760px){.ph3w{min-height:0;padding:10px 0 6px}}
 .hd2 p{margin:0;color:var(--onm);font-size:15.5px;max-width:26em}
 .livep{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,#3ddc84 16%,transparent);color:#8ff0bb;border:1px solid color-mix(in srgb,#3ddc84 40%,transparent);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
 .livep i,.dm .lv i,.tryd i{width:8px;height:8px;border-radius:50%;background:#3ddc84;animation:ping 2s infinite}
@@ -355,6 +374,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top
   <div class="dg">
    <a class="dm hot" href="https://fayth7.github.io/bots-demo/" target="_blank" rel="noopener"><div class="shot"><span class="lv"><i></i>Live demo</span><div class="lap"><div class="bar"><i></i><i></i><i></i><span>fayth7.github.io/bots-demo</span></div><img src="shots/demo-bots.webp" alt="Trading bots dashboard with account equity, today's profit by exchange and each bot's results" loading="lazy" width="1200" height="750"></div></div>
     <div class="dt"><b>Bot control dashboard</b><span>Manage all your exchange bots in one place. The dashboard pulls data from every exchange your bots trade on (Binance, Bybit and OKX) into one screen, so you can see equity, today's profit and each bot's results at a glance, and start, stop or adjust any bot without signing in to each exchange.</span><div class="ft2"><small>Phone or computer</small><span class="go">Open demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></a>
+   <a class="ph3w" href="https://fayth7.github.io/bots-demo/" target="_blank" rel="noopener" aria-label="Open the bot control dashboard demo"><div class="ph3"><div class="f fr"><img src="shots/demo-bots-phone.webp" alt="The bot control dashboard on a phone: bots running, top and worst pair, account equity and today's profit" loading="lazy" width="520" height="1125"></div><div class="f bk"><i></i><b>Faith Ampwera</b></div><span class="ed"></span><span class="ed r"></span></div><span class="ph3sh"></span><small>The same dashboard on your phone</small></a>
   </div>
  </div>
 </div>
