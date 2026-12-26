@@ -128,6 +128,10 @@ nav.top .btn{min-height:40px;padding:0 18px;font-size:15px}
 .demos{margin-top:clamp(36px,5vw,56px);padding-top:clamp(32px,4vw,48px);border-top:1px solid rgba(255,255,255,.12)}
 .hd2{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px}
 .hd2 h4{margin:10px 0 0;font:700 clamp(26px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;color:#fff}
+.demos.dk{background:radial-gradient(120% 120% at 0% 0%,var(--p),var(--d));border:0;border-radius:28px;padding:clamp(24px,4vw,44px)}
+.demos.dk .dg{grid-template-columns:minmax(0,1fr)}
+.demos.dk .dm .shot{height:clamp(220px,30vw,380px)}
+.demos.dk .dm .lap{left:10%;right:10%}
 .hd2 p{margin:0;color:var(--onm);font-size:15.5px;max-width:26em}
 .livep{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,#3ddc84 16%,transparent);color:#8ff0bb;border:1px solid color-mix(in srgb,#3ddc84 40%,transparent);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
 .livep i,.dm .lv i,.tryd i{width:8px;height:8px;border-radius:50%;background:#3ddc84;animation:ping 2s infinite}
@@ -494,6 +498,13 @@ def index():
  </div>
  <div class="feats f3">{F(hy)}</div>
  <div class="tags"><span>Python</span><span>FastAPI</span><span>asyncio</span><span>React</span><span>Exchange APIs</span><span>Docker</span><span>nginx</span><span>pytest</span></div>
+ <div class="demos dk" id="bots-demo">
+  <div class="hd2"><div><span class="livep"><i></i>Live demo</span><h4>Try the bot control dashboard</h4></div><p>The private dashboard behind the bots, running on made-up data: accounts, today's results, every bot with start, stop and logs, analytics and event bots.</p></div>
+  <div class="dg">
+   <a class="dm hot" href="https://fayth7.github.io/bots-demo/" target="_blank" rel="noopener"><div class="shot"><span class="lv"><i></i>Live demo</span><div class="lap"><div class="bar"><i></i><i></i><i></i><span>fayth7.github.io/bots-demo</span></div><img src="shots/demo-bots.webp" alt="Trading bots dashboard with account equity, today's profit by exchange and each bot's results" loading="lazy" width="1200" height="750"></div></div>
+    <div class="dt"><b>Bot control dashboard</b><span>Equity across Binance, Bybit and OKX, today's profit, each bot's results with start, stop, logs and settings, plus daily analytics and a profit calendar.</span><div class="ft2"><small>Phone or computer</small><span class="go">Open demo {ic("arrow","x")[16:-7]}</span></div></div></a>
+  </div>
+ </div>
 </div>
 </div></section>
 
