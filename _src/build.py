@@ -502,7 +502,7 @@ def index():
   <div class="hd2"><div><span class="livep"><i></i>Live demo</span><h4>Try the bot control dashboard</h4></div><p>The private dashboard behind the bots, running on made-up data: accounts, today's results, every bot with start, stop and logs, analytics and event bots.</p></div>
   <div class="dg">
    <a class="dm hot" href="https://fayth7.github.io/bots-demo/" target="_blank" rel="noopener"><div class="shot"><span class="lv"><i></i>Live demo</span><div class="lap"><div class="bar"><i></i><i></i><i></i><span>fayth7.github.io/bots-demo</span></div><img src="shots/demo-bots.webp" alt="Trading bots dashboard with account equity, today's profit by exchange and each bot's results" loading="lazy" width="1200" height="750"></div></div>
-    <div class="dt"><b>Bot control dashboard</b><span>Equity across Binance, Bybit and OKX, today's profit, each bot's results with start, stop, logs and settings, plus daily analytics and a profit calendar.</span><div class="ft2"><small>Phone or computer</small><span class="go">Open demo {ic("arrow","x")[16:-7]}</span></div></div></a>
+    <div class="dt"><b>Bot control dashboard</b><span>Manage all your exchange bots in one place. The dashboard pulls data from every exchange your bots trade on (Binance, Bybit and OKX) into one screen, so you can see equity, today's profit and each bot's results at a glance, and start, stop or adjust any bot without signing in to each exchange.</span><div class="ft2"><small>Phone or computer</small><span class="go">Open demo {ic("arrow","x")[16:-7]}</span></div></div></a>
   </div>
  </div>
 </div>
