@@ -339,8 +339,8 @@ def footer(base=""):
 
 def price(usd=None, ugx=None, tail=""):
     # Owner 31 Dec: no prices on the site; show only the time it takes (or "quoted after a short call").
-    txt = f"Ready in {tail}" if "days" in tail else "Quoted after a short call"
-    return f'<div class="pr"><b style="font-size:16px">{e(txt)}</b></div>'
+    # Owner 31 Dec (later): no "Ready in" / "Quoted" line either.
+    return ""
 
 def card(k, t, d, pts, pr):
     li = "".join(f"<li>{e(x)}</li>" for x in pts)
