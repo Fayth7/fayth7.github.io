@@ -338,9 +338,9 @@ def footer(base=""):
 '''
 
 def price(usd=None, ugx=None, tail=""):
-    if usd is not None:
-        return f'<div class="pr"><b><small>from</small>UGX {usd*R:,}</b><span>${usd} · {e(tail)}</span></div>'
-    return f'<div class="pr"><b>UGX {ugx:,}</b><span>about ${round(ugx/R)} · {e(tail)}</span></div>'
+    # Owner 31 Dec: no prices on the site; show only the time it takes (or "quoted after a short call").
+    txt = f"Ready in {tail}" if "days" in tail else "Quoted after a short call"
+    return f'<div class="pr"><b style="font-size:16px">{e(txt)}</b></div>'
 
 def card(k, t, d, pts, pr):
     li = "".join(f"<li>{e(x)}</li>" for x in pts)
@@ -365,12 +365,12 @@ STEPS = [("talk", "Understand your goal", "We agree exactly what it should do. Y
 WHY = [("One engineer, start to finish", "The person you talk to is the person who builds it, sets it up and supports it."),
        ("Built on proven systems", "Payments, customer apps and trading systems already in daily use with real businesses and real money."),
        ("Keeps working after launch", "Automatic restarts, alerts and a simple guide, plus help when you need changes.")]
-FAQ = [("How much will my project cost?", "The prices on this page are starting points. After a short call I send a clear quote for exactly what you need, before any work starts."),
+FAQ = [("How much will my project cost?", "Every project is different, so I don't list fixed prices. After a short call I send a clear quote for exactly what you need, before any work starts."),
        ("How long does it take?", "Small setups take days; websites and chatbots one to two weeks; full business systems and dashboards are planned in stages, so you see working parts early."),
        ("Do I need to be technical?", "No. I handle the technical side and explain things in plain words. You get a short guide for day-to-day use."),
        ("Can you work with the system I already use?", "Usually, yes: spreadsheets, databases, ERPNext, mobile money gateways and SMS providers can all be connected. Tell me what you use on the call."),
        ("What happens after launch?", "Your system runs on its own with automatic restarts and alerts. I stay available for fixes and changes, and bigger additions are quoted separately. If you'd like me to look after it day to day, we can agree a monthly retainer."),
-       ("Do you work with clients outside Uganda?", "Yes. Calls are online, and I work with clients anywhere. Prices are shown in shillings with the dollar amount beside them.")]
+       ("Do you work with clients outside Uganda?", "Yes. Calls are online, and I work with clients anywhere. Quotes can be in shillings or dollars.")]
 
 def services_section():
     ft = f'''<div class="sv ft"><div>{ic("auto")}<h3 style="margin-top:16px">Business automation <span class="pill">Full system</span></h3>
@@ -384,7 +384,7 @@ def services_section():
  <h2>What I can do for your business</h2>
  <p class="lead">Business automation made easier. From putting your business in front of the world online to running payments, stock and sales on autopilot: I build it, set it up and keep it running.</p>
  <div class="svc">{ft}{cards}</div>
- <p class="note">Every project is quoted after a short chat; prices shown are starting points. For trading bots I code your strategy; I don't promise profits.</p>
+ <p class="note">Every project is quoted after a short chat. For trading bots I code your strategy; I don't promise profits.</p>
  <div class="svcact"><a class="btn b1" href="#book">Book a free call</a><a class="btn bwa" href="{WA}Hello%2C%20I%27m%20interested%20in%20your%20services" target="_blank" rel="noopener">{ic("wa","ic2")}Chat on WhatsApp</a><a class="more" href="more.html">See more services →</a></div>
 </div></section>
 '''
@@ -623,7 +623,7 @@ def index():
 </html>
 '''
     return HEAD.format(title="Business Automation, ERP and Payment Systems Developer | Kampala, Uganda",
-        search="A freelance developer's portfolio and services site: an animated diagram of custom systems running 24/7, case studies of a trading-bot platform and an ERP for a lease business, service packages with starting prices in Uganda shillings, a process timeline, questions and answers, and a form to book a call by WhatsApp or email. Dark green with white and coral accents, like a design studio's landing page.",
+        search="A freelance developer's portfolio and services site: an animated diagram of custom systems running 24/7, case studies of a trading-bot platform and an ERP for a lease business, service packages, a process timeline, questions and answers, and a form to book a call by WhatsApp or email. Dark green with white and coral accents, like a design studio's landing page.",
         desc="Freelance developer in Kampala building business automation, payment integration, ERP systems, dashboards, websites, chatbots and trading bots that run 24/7. Book a free call.",
         css=CSS) + body
 
@@ -637,7 +637,7 @@ MORE = [("pin", "Google Maps listing", "Your business on Google Maps and Google 
 
 def more():
     cards = "".join(card(k, t, d, [], price(ugx=u, tail=dd)) for k, t, d, u, dd in MORE)
-    ft = f'''<div class="sv ft"><div>{ic("bundle")}<h3 style="margin-top:16px">Starter bundle <span class="pill">Best value</span></h3><p style="margin-top:8px">Google Maps listing, WhatsApp Business and Facebook + Instagram pages, set up together.</p></div>
+    ft = f'''<div class="sv ft"><div>{ic("bundle")}<h3 style="margin-top:16px">Starter bundle <span class="pill">All in one</span></h3><p style="margin-top:8px">Google Maps listing, WhatsApp Business and Facebook + Instagram pages, set up together.</p></div>
   <ul><li>Customers find you on Google Maps</li><li>They message you on WhatsApp Business</li><li>Your pages look professional and match</li></ul>{price(ugx=400000, tail="5–7 days")}</div>'''
     body = f'''{nav("index.html")}<header class="hero"><div class="w" style="padding:clamp(40px,6vw,80px) max(5vw,16px)">
  <div class="over" style="color:var(--l)"><a href="index.html#services" style="text-decoration:none">← Main services</a></div>
@@ -652,8 +652,8 @@ def more():
 </html>
 '''
     return HEAD.format(title="Get your business online | Kampala, Uganda",
-        search="A price list of small setups that help a Ugandan business get online: Google Maps listing, WhatsApp Business, social pages, business email, a mobile money pay link, an order form and a cloud server, plus a starter bundle. Same dark green and coral design as the main portfolio site.",
-        desc="Google Maps listing, WhatsApp Business, social pages, business email and mobile money pay links for Ugandan businesses, with clear prices.",
+        search="A list of small setups that help a Ugandan business get online: Google Maps listing, WhatsApp Business, social pages, business email, a mobile money pay link, an order form and a cloud server, plus a starter bundle. Same dark green and coral design as the main portfolio site.",
+        desc="Google Maps listing, WhatsApp Business, social pages, business email and mobile money pay links for Ugandan businesses.",
         css=CSS) + body
 
 open(os.path.join(OUT, "index.html"), "w").write(index())
